@@ -6,6 +6,10 @@ An interactive summary of what I learned in **Managing Happiness**, the course b
 - **Italian version:** https://marvinbonazzo.github.io/happiness-in-leadership/#it
 - **PDF:** [Happiness-in-Leadership.pdf](Happiness-in-Leadership.pdf)
 
+## The comic
+
+The same lessons told as a short comic, step by step: [happiness-in-leadership/fumetto.html](https://marvinbonazzo.github.io/happiness-in-leadership/fumetto.html) (Italian and English, use the ← → arrow keys or swipe). The story, characters and drawings are made up.
+
 ## What's inside
 
 - Six modules plus a closing one, *What I bring to the team*

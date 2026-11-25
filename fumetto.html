@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il lunedì di Sara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* A comic told one step at a time on a dark stage: each arrow press adds one caption, one bubble or one insight card. */
+:root{color-scheme:dark;--bg:#16130f;--ink:#2b2620;--paper:#fff;--txt:#f4efe6;--txt-soft:rgba(244,239,230,.62);--acc:#c9634a;--acc-soft:#fde3d6;--yel:#fff3a8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--txt);background:var(--bg);overflow:hidden;-webkit-tap-highlight-color:transparent}
+.prog{position:fixed;left:0;right:0;bottom:0;height:5px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);transition:transform .45s ease;z-index:20}
+.topbar{position:fixed;top:14px;right:14px;z-index:25}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.lang button{font:inherit;font-size:.8rem;letter-spacing:.12em;color:var(--txt-soft);background:none;border:0;border-radius:999px;min-width:42px;min-height:32px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--txt);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* screens */
+#story{position:fixed;inset:0}
+.scr{position:absolute;inset:0;display:grid;place-items:center;padding:58px 16px 64px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.scr.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.scr::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90vmax 70vmax at 50% 42%,color-mix(in srgb,var(--glow,#3a3128) 20%,transparent),transparent 60%)}
+/* beat */
+.chip{position:absolute;top:16px;left:16px;right:120px;display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--txt-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip span{flex:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--txt);background:color-mix(in srgb,var(--acc) 70%,transparent);padding:4px 10px;border-radius:999px}
+.box{position:relative;display:grid;gap:16px;width:min(1080px,100%,calc((100svh - 150px) * 1.538))}
+.box.n2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(1180px,100%,calc((100svh - 150px) * 3.1))}
+@media(max-aspect-ratio:1/1){.box.n2{grid-template-columns:minmax(0,1fr);width:min(100%,calc((100svh - 190px) / 2 * 1.538))}}
+.panel{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 80px -24px rgba(0,0,0,.75),0 0 0 2px rgba(0,0,0,.35)}
+.panel svg{display:block;width:100%;height:auto}
+.narr{position:absolute;left:clamp(-44px,-3vw,-8px);bottom:clamp(-30px,-2.6vw,-16px);display:flex;align-items:flex-end;gap:4px;max-width:min(84%,560px);z-index:2;pointer-events:none}
+.narr .av{flex:none;width:clamp(56px,7vw,86px);height:auto;border-radius:50%;background:var(--acc-soft);border:2.5px solid var(--ink);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.narr .nb{position:relative;margin:0 0 clamp(18px,2.4vw,30px) 8px;background:#fff;color:var(--ink);border:2.4px solid var(--ink);border-radius:14px;padding:6px 12px 7px;font-family:"Patrick Hand",sans-serif;font-size:clamp(1.05rem,2.2vw,1.45rem);line-height:1.2;box-shadow:3px 3px 0 var(--ink)}
+.narr .nb::before{content:"";position:absolute;left:-15px;bottom:8px;border:8px solid transparent;border-right:14px solid var(--ink);border-left:0}
+.narr .nb::after{content:"";position:absolute;left:-9px;bottom:10.5px;border:5.5px solid transparent;border-right:10px solid #fff;border-left:0}
+@media(max-width:600px){.narr{left:-4px;bottom:auto;top:calc(100% + 10px);max-width:100%;align-items:center}.narr .nb{margin:0 0 0 8px}.narr .nb::before{bottom:auto;top:50%;margin-top:-8px}.narr .nb::after{bottom:auto;top:50%;margin-top:-5.5px}}
+/* narrator: big and centred over the darkened scene, then he steps away */
+.box::after{content:"";position:absolute;inset:-2px;border-radius:20px;background:rgba(12,10,8,.6);opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:2}
+.narr-on .box::after{opacity:1}
+.narr-c{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 6%;opacity:0;visibility:hidden;transform:scale(.96);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;pointer-events:none}
+.narr-on .narr-c{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.narr-c .av{width:clamp(100px,21vh,190px);height:auto;border-radius:50%;background:var(--acc-soft);border:3px solid var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.14),0 14px 30px -10px rgba(0,0,0,.6)}
+.narr-c .nb{position:relative;max-width:min(100%,640px);background:#fff;color:var(--ink);border:2.6px solid var(--ink);border-radius:18px;padding:clamp(12px,1.8vw,20px) clamp(16px,2.4vw,26px);font-family:"Patrick Hand",sans-serif;font-size:clamp(1.15rem,2.4vw,1.75rem);line-height:1.28;text-align:center;box-shadow:4px 4px 0 #000}
+.narr-c .nb::before{content:"";position:absolute;left:calc(50% - 10px);top:-18px;border:10px solid transparent;border-bottom:17px solid var(--ink);border-top:0}
+.narr-c .nb::after{content:"";position:absolute;left:calc(50% - 7px);top:-11px;border:7px solid transparent;border-bottom:13px solid #fff;border-top:0}
+@media(max-width:600px){.narr-c{inset:-70px -4px;padding:0}.narr-c .av{width:76px}}
+/* bubbles appear one at a time */
+.bub{display:block;position:relative;max-width:100%;background:#fff;border:2.4px solid var(--ink);border-radius:16px;padding:7px 11px 8px;font-family:"Patrick Hand",Figtree,sans-serif;font-size:15.5px;line-height:1.2;color:var(--ink);opacity:0;transform:translateY(8px) scale(.96);transform-origin:var(--tx) 100%;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1.2)}
+.bub.in{opacity:1;transform:none}
+@media(max-width:520px){.bub{font-size:17.5px;line-height:1.12;padding:6px 9px 7px}}
+.bub b{color:var(--acc);font-weight:400}
+.bub::before{content:"";position:absolute;left:calc(var(--tx) - 9px);bottom:-14px;border:9px solid transparent;border-top:14px solid var(--ink);border-bottom:0}
+.bub::after{content:"";position:absolute;left:calc(var(--tx) - 6px);bottom:-9.5px;border:6px solid transparent;border-top:10px solid #fff;border-bottom:0}
+.bub.think{border-radius:22px;border-style:dashed}
+.bub.think::before{width:10px;height:10px;border-radius:50%;border:2.4px solid var(--ink);background:#fff;left:calc(var(--tx) - 6px);bottom:-16px}
+.bub.think::after{width:6px;height:6px;border-radius:50%;border:2px solid var(--ink);background:#fff;left:calc(var(--tx) - 1px);bottom:-27px}
+.bub.shout{background:#fff4d6;border-width:3px}
+.plab{display:inline-block;background:var(--yel);border:2px solid var(--ink);border-radius:4px;padding:3px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+/* insight card over the dimmed scene */
+.dim{position:absolute;inset:0;background:rgba(12,10,8,.62);opacity:0;transition:opacity .4s ease;pointer-events:none;z-index:3}
+.ins{position:absolute;z-index:4;right:max(16px,5vw);top:50%;width:min(420px,calc(100% - 32px));background:#fff;color:var(--ink);border-radius:16px;padding:18px 20px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 16px));transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.insight .dim{opacity:1}
+.insight .ins{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.ik{display:flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:6px}
+.ik svg{width:18px;height:18px}
+.ik em{margin-left:auto;font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;font-size:.78rem;color:#7a7064;border:1px solid #d9d2c5;border-radius:999px;padding:2px 9px}
+.ins h3{font-size:1.45rem;font-weight:800;line-height:1.15;margin-bottom:8px;letter-spacing:-.01em}
+.ins p:last-child{font-size:1rem;line-height:1.55;color:#4d453c}
+@media(max-width:700px){.ins{right:16px;left:16px;width:auto;top:auto;bottom:74px;transform:translateY(16px)}.insight .ins{transform:none}}
+/* intro */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:760px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--txt);background:color-mix(in srgb,var(--acc) 55%,transparent);padding:6px 13px 6px 10px;border-radius:999px}
+.tag svg{width:16px;height:16px}
+.hero h1{font-weight:800;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.02;letter-spacing:-.02em;margin:14px 0 6px}
+.tl{font-style:italic;font-size:clamp(1.1rem,2.6vw,1.5rem);color:var(--txt-soft)}
+.dur{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-soft)}
+.dur svg{width:15px;height:15px}
+.host{display:flex;align-items:center;gap:14px;margin-top:18px;text-align:left;max-width:720px}
+.herofig{flex:none;width:clamp(112px,18vh,168px);height:auto;border-radius:50%;background:var(--acc-soft);border:3px solid var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.12),0 18px 30px -10px rgba(0,0,0,.6)}
+.hello{position:relative;background:#fff;color:var(--ink);border:2.4px solid var(--ink);border-radius:18px;padding:12px 16px 13px;font-family:"Patrick Hand",sans-serif;font-size:clamp(1.08rem,2.1vw,1.32rem);line-height:1.28;box-shadow:4px 4px 0 #000}
+.hello::before{content:"";position:absolute;left:-17px;top:38%;border:9px solid transparent;border-right:16px solid var(--ink);border-left:0}
+.hello::after{content:"";position:absolute;left:-11px;top:calc(38% + 3px);border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+@media(max-width:600px){.host{flex-direction:column;gap:12px;text-align:left}.herofig{width:96px}.hello::before{left:calc(50% - 9px);top:-17px;border:9px solid transparent;border-bottom:16px solid var(--ink);border-top:0}.hello::after{left:calc(50% - 6px);top:-11px;border:6px solid transparent;border-bottom:12px solid #fff;border-top:0}}
+.desc{font-size:clamp(.95rem,1.8vw,1.05rem);line-height:1.5;color:var(--txt-soft);max-width:56ch}
+.note-y{background:var(--yel);color:var(--ink);border:2px solid var(--ink);padding:6px 11px;font-size:.92rem;line-height:1.3;max-width:220px;box-shadow:3px 3px 0 #000;transform:rotate(-.6deg)}
+.note-y b{font-weight:800}
+/* intro: only Marvin, big */
+.host.big{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:760px;margin:0 auto;text-align:center}
+.host.big .herofig{width:clamp(150px,28vh,250px)}
+.host.big .hello{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.32;padding:clamp(16px,2.2vw,24px) clamp(18px,2.6vw,30px)}
+.host.big .hello::before{left:calc(50% - 10px);top:-18px;border:10px solid transparent;border-bottom:17px solid var(--ink);border-top:0}
+.host.big .hello::after{left:calc(50% - 7px);top:-11px;border:7px solid transparent;border-bottom:13px solid #fff;border-top:0}
+@media(max-width:600px){.host.big .herofig{width:130px}}
+/* keyboard hint, always bottom right; lights up when someone tries something else */
+.hint{position:fixed;right:16px;bottom:72px;z-index:21;display:grid;justify-items:end;gap:8px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.hint.nudge{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease}
+.kb{width:118px;height:auto;display:block;transition:transform .2s}
+.hint .note-y{transform:rotate(-.6deg)}
+.hint.nudge .kl,.hint.nudge .kr{animation:keyflash .5s ease-in-out 4}
+.hint.nudge .kb{animation:keybump .5s ease-in-out 4}
+@keyframes keyflash{50%{fill:#ffe14d}}
+@keyframes keybump{50%{transform:scale(1.08)}}
+.nav.nudge button:not(:disabled){animation:btnflash .5s ease-in-out 4}
+@keyframes btnflash{50%{background:rgba(255,225,77,.45)}}
+@media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
+/* end */
+.endc{display:grid;justify-items:center;text-align:center;gap:16px;max-width:620px}
+.endc h2{font-weight:800;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.endc>p:not(.fine){font-size:1.12rem;line-height:1.55;color:var(--txt-soft)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:1.06rem;box-shadow:0 14px 30px -12px color-mix(in srgb,var(--acc) 80%,transparent);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.again{font:inherit;font-size:.95rem;color:var(--txt-soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
+.fine{font-size:.76rem;line-height:1.5;color:rgba(244,239,230,.45);max-width:60ch}
+/* nav */
+.nav{position:fixed;right:max(10px,2vw);bottom:14px;display:flex;gap:6px;z-index:22}
+.nav button{width:50px;height:50px;border-radius:50%;border:0;background:none;color:var(--txt);cursor:pointer;display:grid;place-items:center;transition:background .2s,opacity .2s}
+.nav button svg{width:30px;height:30px}
+.nav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.nav button:disabled{opacity:.25;cursor:default}
+.at-start #next{background:rgba(255,255,255,.12);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@media(prefers-reduced-motion:reduce){.narr-c,.narr-on .narr-c,.box::after,.scr,.scr.on,.dim,.ins,.insight .ins,.bub{transition:none}.bub{transform:none}.at-start #next,.hint.nudge .kb{animation:none}.prog{transition:none}}
+</style>
+</head>
+<body class="at-start">
+<div class="topbar"><div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+<main id="story" aria-live="polite"></main>
+<nav class="nav"><button type="button" id="prev" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></nav>
+<div class="hint" id="hint" aria-hidden="true"></div>
+<div class="prog" id="prog"></div>
+<script>
+// Comic engine: characters, scenes, bubbles, chapters. Story files define CAST and STORY.
+const INK = '#2b2620';
+const SW = 'stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+let LANG = 'it';
+const tr = v => (v && typeof v === 'object' && ('it' in v || 'en' in v)) ? v[LANG] : (typeof v === 'function' ? v(LANG) : v);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// ---------- characters ----------
+const ARMS = {
+  down: [['M26 96 Q18 124 22 150', 22, 152], ['M74 96 Q82 124 78 150', 78, 152]],
+  wave: [['M26 96 Q18 124 22 150', 22, 152], ['M74 96 Q94 86 90 58', 90, 54]],
+  point: [['M26 96 Q18 124 22 150', 22, 152], ['M74 96 Q94 102 106 92', 108, 90]],
+  think: [['M26 96 Q30 126 50 120', 52, 118], ['M74 96 Q84 80 63 66', 61, 64]],
+  shrug: [['M26 96 Q8 112 14 86', 14, 82], ['M74 96 Q92 112 86 86', 86, 82]],
+  cross: [['M26 96 Q32 124 66 114', 66, 114], ['M74 96 Q68 124 34 114', 34, 114]],
+  hold: [['M26 96 Q18 124 22 150', 22, 152], ['M74 96 Q80 124 60 118', 58, 116]],
+  phone: [['M26 96 Q28 124 44 114', 44, 113], ['M74 96 Q72 124 56 114', 56, 113]],
+  hips: [['M26 96 Q6 116 24 130', 24, 130], ['M74 96 Q94 116 76 130', 76, 130]],
+  cheer: [['M26 96 Q12 72 14 48', 14, 44], ['M74 96 Q88 72 86 48', 86, 44]],
+  write: [['M26 96 Q26 126 42 120', 44, 118], ['M74 96 Q76 128 58 124', 58, 122]]
+};
+const PROPS = {
+  cup: (x, y) => `<g transform="translate(${x - 8} ${y - 18})"><path d="M14 4 q8 0 8 7 q0 7 -8 7" fill="none" ${SW}/><rect x="0" y="0" width="15" height="19" rx="3" fill="#fff" ${SW}/><path d="M4 -5 q2 -3 0 -6 M9 -5 q2 -3 0 -6" fill="none" stroke="#b9ab98" stroke-width="1.6"/></g>`,
+  phone: () => `<rect x="40" y="96" width="20" height="30" rx="4" fill="#3a3f55" ${SW}/><rect x="43" y="100" width="14" height="20" rx="2" fill="#9fc3e6"/>`,
+  paper: (x, y) => `<g transform="translate(${x - 12} ${y - 30}) rotate(-6)"><rect width="24" height="30" rx="2" fill="#fff" ${SW}/><path d="M5 9 h14 M5 15 h14 M5 21 h9" stroke="#b9ab98" stroke-width="1.6"/></g>`,
+  notebook: () => `<g transform="translate(36 100) rotate(-4)"><rect width="30" height="24" rx="3" fill="#f6d38a" ${SW}/><path d="M15 2 v20" stroke="${INK}" stroke-width="1.6"/></g>`,
+  pen: (x, y) => `<path d="M${x} ${y} l10 -14" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+  suitcase: () => `<g transform="translate(88 112)"><rect x="0" y="8" width="34" height="42" rx="5" fill="#b4614a" ${SW}/><path d="M11 8 v-8 h12 v8" fill="none" ${SW}/><path d="M0 22 h34" stroke="${INK}" stroke-width="1.6"/></g>`,
+  tray: (x, y) => `<g transform="translate(${x - 22} ${y - 14})"><rect x="0" y="12" width="44" height="5" rx="2" fill="#c9c2b6" ${SW}/><path d="M6 12 q6 -14 14 0 M22 12 q8 -14 16 0" fill="#e8b66a" ${SW}/></g>`
+};
+
+// Soft "3D" characters: gradient-shaded faces, big round heads, glossy eyes and hair, no heavy outlines.
+let PID = 0;
+const shade = (hex, a) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; const t = a < 0 ? 0 : 255, p = Math.abs(a); r = Math.round(r + (t - r) * p); g = Math.round(g + (t - g) * p); b = Math.round(b + (t - b) * p); return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };
+function person(c, o = {}) {
+  const mood = o.mood || 'neutral', pose = o.pose || 'down', sk = c.skin, hr = c.hair, sh = c.shirt, id = 'p' + (++PID);
+  const S = `url(#${id}s)`, HR = `url(#${id}h)`, B = `url(#${id}b)`, soft = 'stroke="rgba(40,25,15,.16)" stroke-width="1"';
+  let g = `<defs><radialGradient id="${id}s" cx="40%" cy="30%" r="78%"><stop offset="0" stop-color="${shade(sk, .3)}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk, -.24)}"/></radialGradient>`
+    + `<linearGradient id="${id}h" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${shade(hr, .32)}"/><stop offset="1" stop-color="${shade(hr, -.3)}"/></linearGradient>`
+    + `<linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(sh, .24)}"/><stop offset="1" stop-color="${shade(sh, -.22)}"/></linearGradient></defs>`;
+  // hair behind the head (head parts sit 6 units lower, close to the shoulders)
+  g += '<g transform="translate(0 6)">';
+  if (c.style === 'long') g += `<path d="M21 40 Q21 6 50 6 Q79 6 79 40 L82 86 Q73 94 65 86 L65 52 L35 52 L35 86 Q27 94 18 86 Z" fill="${HR}"/>`;
+  if (c.style === 'bun') g += `<circle cx="50" cy="8" r="10.5" fill="${HR}"/>`;
+  if (c.style === 'pony') g += `<path d="M72 24 Q98 34 88 76 Q79 60 70 44 Z" fill="${HR}"/>`;
+  g += '</g>';
+  // neck and body
+  g += `<path d="M43 58 h14 v28 h-14z" fill="${shade(sk, -.14)}"/><ellipse cx="50" cy="64" rx="9" ry="4" fill="${shade(sk, -.3)}" opacity=".45"/>`;
+  g += `<path d="M19 168 C19 108 30 84 50 84 C70 84 81 108 81 168 Z" fill="${B}" ${soft}/>`;
+  if (c.outfit === 'suit') g += `<path d="M44 85 L50 98 L56 85 Z" fill="#f7f5f2"/><path d="M50 98 l-4 6 4 26 4 -26z" fill="#a8423b"/><path d="M38 86 L48 112 M62 86 L52 112" fill="none" stroke="${shade(sh, -.4)}" stroke-width="1.6"/>`;
+  else if (c.outfit === 'apron') g += `<path d="M34 106 h32 v64 h-32 z" fill="#fbfaf7" ${soft}/><path d="M34 106 L42 86 M66 106 L58 86" stroke="#e9e5de" stroke-width="2.4"/>`;
+  else g += `<path d="M42 85 L50 95 L58 85" fill="none" stroke="${shade(sh, -.35)}" stroke-width="1.8" stroke-linecap="round"/>`;
+  if (c.badge) g += `<rect x="58" y="102" width="14" height="8" rx="2" fill="#fff" ${soft}/>`;
+  // head
+  g += '<g transform="translate(0 6)">';
+  g += `<ellipse cx="24.5" cy="43" rx="4.5" ry="6.5" fill="${shade(sk, -.08)}"/><ellipse cx="75.5" cy="43" rx="4.5" ry="6.5" fill="${shade(sk, -.08)}"/>`;
+  g += `<ellipse cx="50" cy="38" rx="25.5" ry="27.5" fill="${S}"/>`;
+  if (c.beard) g += `<path d="M25 42 Q27 71 50 71 Q73 71 75 42 Q68 59 50 59 Q32 59 25 42Z" fill="${HR}"/>`;
+  const gloss = `<path d="M35 17 Q45 12 57 14" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3" stroke-linecap="round"/>`;
+  if (c.style === 'curly') { for (let a = 188; a <= 352; a += 20) { const r = a * Math.PI / 180; g += `<circle cx="${(50 + 24 * Math.cos(r)).toFixed(1)}" cy="${(35 + 24 * Math.sin(r)).toFixed(1)}" r="10" fill="${HR}"/>`; } g += `<path d="M28 30 Q50 14 72 30 Q50 23 28 30Z" fill="${HR}"/>` + gloss; }
+  else if (c.style === 'side') g += `<path d="M24 42 Q21 8 53 8 Q80 11 76 36 Q62 18 40 27 Q30 32 24 42Z" fill="${HR}"/>` + gloss;
+  else if (c.style === 'bald') g += `<path d="M27 36 Q28 22 34 19 M73 36 Q72 22 66 19" fill="none" stroke="${HR}" stroke-width="5" stroke-linecap="round"/><path d="M40 16 Q50 12 60 15" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>`;
+  else if (c.style === 'mohawk') g += `<path d="M25 40 Q24 14 50 12 Q76 14 75 40 Q70 24 50 22 Q30 24 25 40Z" fill="${hr}" opacity=".28"/><path d="M41 21 L35 0 L45 10 L47 -10 L52 8 L57 -9 L59 10 L68 -1 L61 21 Q50 15 41 21Z" fill="${HR}"/><path d="M47 -6 L49 8 M57 -5 L56 8" stroke="#fff" stroke-opacity=".3" stroke-width="1.6"/>`;
+  else g += `<path d="M24 41 Q21 8 50 8 Q79 8 76 41 Q70 21 50 21 Q30 21 24 41Z" fill="${HR}"/>` + gloss;
+  // eyes
+  const m = mood, iris = c.eyes || '#4a3426', dx = m === 'thinking' ? 1.6 : 0, dy = m === 'thinking' ? -1.2 : (m === 'sad' || m === 'worried' || m === 'tired') ? 1 : 0;
+  const eye = x => (m === 'happy' || m === 'laugh')
+    ? `<path d="M${x - 4.8} 42 q4.8 -5.5 9.6 0" fill="none" stroke="#3a2a20" stroke-width="2.4" stroke-linecap="round"/>`
+    : `<ellipse cx="${x}" cy="40" rx="${m === 'surprised' ? 5 : 4.4}" ry="${m === 'surprised' ? 6.2 : 5.3}" fill="#fff"/><circle cx="${x + .4 + dx}" cy="${40.8 + dy}" r="${m === 'surprised' ? 2.6 : 3.2}" fill="${iris}"/><circle cx="${x + .4 + dx}" cy="${40.8 + dy}" r="1.5" fill="#120c08"/><circle cx="${x + 1.7 + dx}" cy="${39.1 + dy}" r="1.1" fill="#fff"/>`
+      + (m === 'tired' ? `<path d="M${x - 4.8} 40.5 a4.8 5.6 0 0 1 9.6 0 z" fill="${shade(sk, -.06)}"/>` : '');
+  g += eye(41) + eye(59);
+  const BR = { angry: 'M35 30 L46 35 M65 30 L54 35', sad: 'M35 34 L46 30 M65 34 L54 30', worried: 'M35 34 L46 30 M65 34 L54 30', tired: 'M36 33 q5 -1.5 10 0 M54 33 q5 -1.5 10 0', surprised: 'M36 28 q5 -4.5 10 0 M54 28 q5 -4.5 10 0', thinking: 'M36 32 L46 32 M54 30 L64 26' };
+  g += `<path d="${BR[m] || 'M36 32 q5 -3 10 0 M54 32 q5 -3 10 0'}" fill="none" stroke="${shade(hr, -.1)}" stroke-width="2.8" stroke-linecap="round"/>`;
+  g += `<path d="M47.5 47.5 q2.5 2.8 5 0" fill="none" stroke="${shade(sk, -.38)}" stroke-width="1.7" stroke-linecap="round"/>`;
+  g += `<ellipse cx="34.5" cy="50" rx="5.2" ry="3.2" fill="#ff8b78" opacity="${m === 'happy' || m === 'laugh' || m === 'smile' ? .42 : .2}"/><ellipse cx="65.5" cy="50" rx="5.2" ry="3.2" fill="#ff8b78" opacity="${m === 'happy' || m === 'laugh' || m === 'smile' ? .42 : .2}"/>`;
+  const lip = '#7c3a2e';
+  const MO = { smile: 'M43 53.5 q7 6.5 14 0', neutral: 'M45 55.5 h10', sad: 'M43 58 q7 -5.5 14 0', worried: 'M42 57 q4 -3 8 0 q4 3 8 0', angry: 'M43 58 q7 -4.5 14 0', thinking: 'M45 56 q5 2 9 -2', tired: 'M45 56.5 q5 -1.6 10 0' };
+  if (m === 'happy' || m === 'laugh') { const d = m === 'laugh' ? 67 : 63; g += `<path d="M41.5 52.5 Q50 ${d} 58.5 52.5 Z" fill="#6a2620"/><path d="M42.6 53 Q50 55.6 57.4 53 L56.8 54.8 Q50 57 43.2 54.8Z" fill="#fff"/>` + (m === 'laugh' ? `<ellipse cx="50" cy="61" rx="4.5" ry="2.4" fill="#e0716a"/>` : ''); }
+  else if (m === 'surprised') g += `<ellipse cx="50" cy="57" rx="3.8" ry="4.8" fill="#6a2620"/>`;
+  else g += `<path d="${MO[m] || MO.neutral}" fill="none" stroke="${lip}" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (m === 'worried') g += `<path d="M78 22 q4 7 0 10 q-4 -3 0 -10z" fill="#8fd0f2"/>`;
+  if (m === 'angry') g += `<path d="M78 14 l6 -6 M82 20 l8 -2 M72 10 l2 -8" stroke="#d9573f" stroke-width="2.6" stroke-linecap="round"/>`;
+  if (c.glasses) g += `<circle cx="41" cy="40.5" r="7.6" fill="rgba(255,255,255,.14)" stroke="#2f2925" stroke-width="1.9"/><circle cx="59" cy="40.5" r="7.6" fill="rgba(255,255,255,.14)" stroke="#2f2925" stroke-width="1.9"/><path d="M48.6 40 h2.8" stroke="#2f2925" stroke-width="1.9"/>`;
+  if (c.shades) g += `<g transform="translate(50 40) scale(1.16) translate(-50 -41)"><path d="M27 37 Q50 30 73 37 L71 45 Q62 51 52 46 Q50 44 48 46 Q38 51 29 45 Z" fill="#d6ff2e"/><path d="M31 39 Q50 33 69 39 L67 44 Q61 48 53 44 Q50 42 47 44 Q39 48 33 44 Z" fill="#6a5cff"/><path d="M33 40 q8 -4 15 -3" stroke="#d8f6ff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".9"/><path d="M27 38 L21 40 M73 38 L79 40" stroke="#c5ef1c" stroke-width="3" stroke-linecap="round"/></g>`;
+  g += '</g>';
+  // props behind hands
+  if (pose === 'phone' || o.prop === 'phone') g += PROPS.phone();
+  if (o.prop === 'notebook') g += PROPS.notebook();
+  if (o.prop === 'suitcase') g += PROPS.suitcase();
+  const arms = ARMS[pose] || ARMS.down;
+  arms.forEach(([d, hx, hy]) => { g += `<path d="${d}" fill="none" stroke="${shade(sh, -.28)}" stroke-width="11" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${sh}" stroke-width="8" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6.2" fill="${S}"/>`; });
+  const hand = arms[1];
+  if (o.prop === 'cup') g += PROPS.cup(hand[1], hand[2]);
+  if (o.prop === 'paper') g += PROPS.paper(hand[1], hand[2]);
+  if (o.prop === 'pen') g += PROPS.pen(hand[1], hand[2]);
+  if (o.prop === 'tray') g += PROPS.tray(hand[1], hand[2] - 6);
+  return g;
+}
+
+function placed(ch, sc = {}) {
+  const c = CAST[ch.c], s = (ch.s || 1) * (sc.sc || 1), x = ch.x, y = 260 - 168 * s - (sc.lift || 0) + (ch.dy || 0);
+  const t = ch.flip ? `translate(${x + 50 * s} ${y}) scale(${-s} ${s})` : `translate(${x - 50 * s} ${y}) scale(${s})`;
+  return `<g transform="${t}">${person(c, ch)}</g>`;
+}
+
+// ---------- scenes ----------
+const SC = {
+  desk: { sc: .86, lift: 26, bg: '#f7e8d0', back: () => `<rect x="268" y="28" width="96" height="62" rx="6" fill="#e9d3b2" ${SW}/>` + [0, 1, 2, 3].map(i => `<circle cx="${284 + i * 22}" cy="48" r="3" fill="${INK}"/><path d="M${284 + i * 22} 51 v14" stroke="#c9a06a" stroke-width="3"/>`).join(''), front: () => `<rect x="-4" y="222" width="408" height="50" fill="#d7a466" ${SW}/><rect x="-4" y="214" width="408" height="12" fill="#ecc38e" ${SW}/><g transform="translate(352 198)"><path d="M0 16 q12 -22 24 0z" fill="#e6c75a" ${SW}/><rect x="-3" y="15" width="30" height="4" rx="2" fill="#c9a640" ${SW}/><circle cx="12" cy="-2" r="2.5" fill="${INK}"/></g>` },
+  office: { bg: '#e6eef5', back: () => `<rect x="262" y="26" width="112" height="86" rx="6" fill="#cfe4f5" ${SW}/><path d="M318 26 v86 M262 69 h112" ${SW}/><path d="M0 232 H400" stroke="#c8d3dd" stroke-width="2"/>`, front: () => `<g transform="translate(14 176)"><rect x="6" y="40" width="34" height="44" rx="4" fill="#c98b5a" ${SW}/><path d="M23 40 q-24 -30 -6 -46 q2 24 6 46 q4 -30 22 -40 q4 22 -22 40" fill="#7fae7a" ${SW}/></g>` },
+  meeting: { sc: .95, bg: '#eee8f6', back: () => '', front: () => `<rect x="-4" y="234" width="408" height="40" fill="#c9b4a0" ${SW}/>` },
+  room: { bg: '#f3ece2', back: () => `<rect x="20" y="40" width="70" height="200" rx="4" fill="#e3cfae" ${SW}/><circle cx="78" cy="140" r="4" fill="${INK}"/><rect x="34" y="56" width="42" height="18" rx="3" fill="#fff" ${SW}/>` + `<rect x="250" y="150" width="160" height="70" rx="8" fill="#fff" ${SW}/><rect x="262" y="132" width="54" height="26" rx="10" fill="#f1f4f8" ${SW}/><rect x="250" y="192" width="160" height="40" fill="#9fc0dc" ${SW}/>`, front: () => '' },
+  cafe: { sc: .86, lift: 26, bg: '#f6e4d3', back: () => '', front: () => `<rect x="-4" y="224" width="408" height="48" fill="#b98d68" ${SW}/><rect x="-4" y="216" width="408" height="10" fill="#cfa47e" ${SW}/>` },
+  corridor: { bg: '#ece6dc', back: () => `<path d="M0 40 L140 90 L260 90 L400 40" fill="none" stroke="#cdbfa8" stroke-width="2"/><path d="M0 240 L140 190 L260 190 L400 240" fill="none" stroke="#cdbfa8" stroke-width="2"/><rect x="40" y="70" width="44" height="150" rx="3" fill="#e2cda9" ${SW}/><rect x="316" y="70" width="44" height="150" rx="3" fill="#e2cda9" ${SW}/><rect x="186" y="96" width="28" height="90" rx="2" fill="#e8d7bb" ${SW}/>`, front: () => '' },
+  night: { sc: .86, lift: 26, bg: '#323a58', back: () => `<rect x="262" y="26" width="112" height="86" rx="6" fill="#1f2540" ${SW}/><circle cx="342" cy="52" r="12" fill="#f3e7b5"/><circle cx="347" cy="48" r="11" fill="#1f2540"/><circle cx="290" cy="44" r="1.6" fill="#fff"/><circle cx="310" cy="80" r="1.4" fill="#fff"/>`, front: () => `<rect x="-4" y="222" width="408" height="50" fill="#6b5a4a" ${SW}/><rect x="-4" y="214" width="408" height="12" fill="#86705b" ${SW}/><g transform="translate(60 150)"><path d="M0 64 h28 M14 64 v-30 M14 34 l-18 -24 h36z" fill="#f3d98a" ${SW}/></g><ellipse cx="74" cy="210" rx="60" ry="14" fill="#f3d98a" opacity=".2"/>` },
+  outside: { bg: '#dcebf3', back: () => `<circle cx="340" cy="44" r="18" fill="#f6dc8c"/><rect x="0" y="206" width="400" height="60" fill="#cfe2c0"/><path d="M0 206 H400" ${SW}/><g transform="translate(24 96)"><rect x="18" y="60" width="12" height="52" fill="#a7774f" ${SW}/><circle cx="24" cy="44" r="32" fill="#93bf86" ${SW}/></g>`, front: () => '' },
+  home: { sc: .95, bg: '#efe3ee', back: () => `<rect x="24" y="30" width="80" height="60" rx="4" fill="#fff8ec" ${SW}/><path d="M34 76 l14 -18 10 12 8 -8 14 14" fill="none" stroke="#c48ab0" stroke-width="2"/><path d="M0 232 H400" stroke="#d8c8d6" stroke-width="2"/>`, front: () => `<rect x="-4" y="226" width="408" height="46" fill="#b5a0c8" ${SW}/><rect x="-4" y="218" width="408" height="14" rx="6" fill="#c9b6da" ${SW}/>` },
+  board: { bg: '#e9e3ef', back: () => `<rect x="12" y="10" width="376" height="212" rx="10" fill="#fff" ${SW}/><rect x="130" y="222" width="140" height="9" rx="3" fill="#cfc6b8" ${SW}/><rect x="150" y="216" width="26" height="6" rx="2" fill="#2f7f76"/><rect x="184" y="216" width="26" height="6" rx="2" fill="#c8553d"/>`, front: () => '' },
+  plain: { bg: '#f4ede1', back: () => '', front: () => '' }
+};
+
+// ---------- extras ----------
+const E = {
+  board: (x, y, w, h, inner) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff" ${SW}/><g transform="translate(${x} ${y})">${inner}</g>`,
+  text: (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-family="Patrick Hand, Figtree, sans-serif" font-size="${o.s || 14}" fill="${o.c || INK}" text-anchor="${o.a || 'start'}"${o.w ? ` font-weight="${o.w}"` : ''}>${esc(tr(t))}</text>`,
+  clock: (x, y, t) => `<g transform="translate(${x} ${y})"><circle r="17" fill="#fff" ${SW}/><path d="M0 0 v-10 M0 0 l7 4" ${SW}/>${t ? `<text y="34" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="14" fill="${INK}">${esc(t)}</text>` : ''}</g>`,
+  alarm: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-14 8 q0 -24 14 -24 q14 0 14 24 z" fill="#e0533d" ${SW}/><rect x="-18" y="8" width="36" height="6" rx="3" fill="#b9402f" ${SW}/><path d="M-26 -16 l-8 -6 M26 -16 l8 -6 M-30 0 h-10 M30 0 h10" stroke="#e0533d" stroke-width="3" stroke-linecap="round"/></g>`,
+  hose: (x, y) => `<g transform="translate(${x} ${y})"><path d="M-14 10 q0 -22 14 -22 q14 0 14 22 z" fill="#4f8fc0" ${SW}/><rect x="-18" y="8" width="36" height="6" rx="3" fill="#3c7099" ${SW}/><path d="M18 -6 q14 -6 26 6" fill="none" stroke="#9fd0ee" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/></g>`,
+  confetti: (x, y) => [[0, 0, '#e0533d'], [30, -10, '#4f8fc0'], [60, 6, '#e6c75a'], [-24, 14, '#7fae7a'], [90, -4, '#b37cc9'], [16, 30, '#e6c75a'], [70, 34, '#e0533d']].map(([dx, dy, c]) => `<rect x="${x + dx}" y="${y + dy}" width="8" height="4" rx="1" fill="${c}" transform="rotate(${(dx * 7) % 60} ${x + dx} ${y + dy})"/>`).join(''),
+  sparkle: (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#f2c84b" ${SW}/>`,
+  heart: (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-12 -4 -8 -14 0 -8 C8 -14 12 -4 0 6Z" fill="#e66f6a" ${SW}/>`,
+  bang: (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 -14 v14" stroke="#e0533d" stroke-width="4" stroke-linecap="round"/><circle cy="8" r="2.6" fill="#e0533d"/></g>`,
+  q: (x, y) => E.text(x, y, '?', { s: 30, c: '#7d62a8' }),
+  zz: (x, y) => E.text(x, y, 'z z', { s: 20, c: '#9aa3c0' }),
+  coin: (x, y) => `<g transform="translate(${x} ${y})"><circle r="11" fill="#f2c84b" ${SW}/><text y="5" text-anchor="middle" font-family="Figtree" font-size="13" fill="${INK}">€</text></g>`,
+  croissants: (x, y) => `<g transform="translate(${x} ${y})"><rect x="-40" y="10" width="80" height="6" rx="3" fill="#fff" ${SW}/>` + [-24, 0, 24].map(d => `<path d="M${d - 12} 10 q12 -20 24 0" fill="#e8b66a" ${SW}/>`).join('') + '</g>',
+  cups: (x, y) => [0, 40].map(d => `<g transform="translate(${x + d} ${y})"><path d="M14 4 q8 0 8 7 q0 7 -8 7" fill="none" ${SW}/><rect width="15" height="19" rx="3" fill="#fff" ${SW}/></g>`).join(''),
+  guests: (x, y, n = 4) => Array.from({ length: n }, (_, i) => `<g transform="translate(${x + i * 34} ${y + (i % 2) * 6})"><circle r="13" fill="${['#e7c3a0', '#c99b7a', '#f0d2b8', '#a8795a'][i % 4]}" ${SW}/><path d="M-18 46 q0 -30 18 -30 q18 0 18 30z" fill="${['#8fa9c9', '#c98f8f', '#9fc49a', '#d0b37a'][i % 4]}" ${SW}/></g>`).join(''),
+  screen: (x, y, w, h, inner) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#3a3f55" ${SW}/><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="4" fill="#f7f9fc"/><g transform="translate(${x + 6} ${y + 6})">${inner}</g>`,
+  check: (x, y, on = true) => `<rect x="${x}" y="${y}" width="12" height="12" rx="2" fill="#fff" ${SW}/>` + (on ? `<path d="M${x + 2} ${y + 6} l3 3 l6 -7" fill="none" stroke="#3f8a80" stroke-width="2.4" stroke-linecap="round"/>` : '')
+};
+
+// ---------- rendering ----------
+let BK = 0; // running bubble number inside a scene
+function bubble(b) {
+  const x = b.x, y = b.y, w = b.w || 170, h = 260 - y, tx = Math.max(18, Math.min(w - 18, (b.tail != null ? b.tail : x + w / 2) - x));
+  const cls = 'bub' + (b.think ? ' think' : '') + (b.shout ? ' shout' : '');
+  return `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="${cls}" data-k="${++BK}" style="--tx:${tx}px">${tr(b.t)}</div></foreignObject>`;
+}
+function panel(p) {
+  const sc = SC[p.scene || 'plain'];
+  const bg = p.bgc || sc.bg;
+  const chars = (p.chars || []).filter(ch => !ch.fore).map(ch => placed(ch, sc)).join('');
+  const fore = (p.chars || []).filter(ch => ch.fore).map(ch => placed(ch, {})).join('');
+  const label = p.label ? `<foreignObject x="10" y="10" width="220" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="plab">${tr(p.label)}</div></foreignObject>` : '';
+  const svg = `<svg viewBox="0 0 400 260" role="img" aria-label="${esc((p.bubbles || []).map(b => tr(b.t).replace(/<[^>]+>/g, '')).join(' · '))}"><rect width="400" height="260" fill="${bg}"/>${sc.back()}${p.zoom ? `<g transform="translate(22 22) scale(1.48)">${tr(p.zoom)}</g>` : ''}${tr(p.behind) || ''}${chars}${sc.front()}${fore}${tr(p.extras) || ''}${(p.bubbles || []).map(bubble).join('')}${label}</svg>`;
+  return `<figure class="panel">${svg}</figure>`;
+}
+
+// the narrator who tells the captions
+const NARR = { skin: '#c99a72', hair: '#1d1612', style: 'mohawk', shades: true, shirt: '#2f3a4a' };
+// ---------- story stage ----------
+const UI = {
+  it: { principle: 'Il principio', mod: 'Modulo', chap: 'Capitolo', prev: 'Indietro', next: 'Avanti', dur: 'Durata', min: 'min',
+    keys: 'Usa le <b>frecce della tastiera</b> per vedere la storia!', touch: 'Tocca <b>›</b> o scorri con il dito per vedere la storia!', nudgeK: 'Usa <b>→</b> per andare avanti e <b>←</b> per tornare indietro', nudgeT: 'Tocca <b>›</b> per andare avanti e <b>‹</b> per tornare indietro',
+    more: 'Vuoi saperne di più?', open: 'Apri il riassunto interattivo', again: '↺ Ricomincia' },
+  en: { principle: 'The principle', mod: 'Module', chap: 'Chapter', prev: 'Back', next: 'Next', dur: 'Duration', min: 'min',
+    keys: 'Use your <b>keyboard arrows</b> to view the story!', touch: 'Tap <b>›</b> or swipe to view the story!', nudgeK: 'Use <b>→</b> to go forward and <b>←</b> to go back', nudgeT: 'Tap <b>›</b> to go forward and <b>‹</b> to go back',
+    more: 'Want to know more?', open: 'Open the interactive summary', again: '↺ Start again' }
+};
+const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const KEYS = `<svg class="kb" viewBox="0 0 132 86" aria-hidden="true"><rect x="1" y="1" width="130" height="84" rx="12" fill="rgba(255,255,255,.08)"/>
+  ${[[47, 8, '▲'], [8, 46, '◀'], [47, 46, '▼']].map(([x, y, t]) => `<rect${t === '◀' ? ' class="kl"' : ''} x="${x}" y="${y}" width="36" height="32" rx="6" fill="#f2f0ec" stroke="#b9b3a8"/><text x="${x + 18}" y="${y + 21}" text-anchor="middle" font-size="11" fill="#8d877c">${t}</text>`).join('')}
+  <rect class="kr" x="86" y="46" width="36" height="32" rx="6" fill="#7ee08a" stroke="#3f9a4c"/><text x="104" y="67" text-anchor="middle" font-size="11" fill="#1f5a2a">▶</text></svg>`;
+let STEPS = [], CUR = 0, SHOWN = -1;
+function screens() {
+  const S = STORY, u = UI[LANG], out = [];
+  STEPS = [];
+  // intro
+  const hero = CAST[S.hero];
+  out.push(`<section class="scr intro" data-s="0"><div class="host big"><svg class="herofig" viewBox="-4 -12 108 108" aria-hidden="true">${person(NARR, { mood: 'happy', pose: 'wave' })}</svg><p class="hello">${tr(S.hello)}</p></div></section>`);
+  STEPS.push({ s: 0, k: 0 });
+  let si = 1;
+  S.chapters.forEach((c, ci) => c.beats.forEach((b, bi) => {
+    BK = 0;
+    const panels = b.panels || [b.panel];
+    const ph = panels.map(panel).join(''), nb = BK;
+    const glow = (panels[0].bgc || SC[panels[0].scene || 'plain'].bg);
+    const ins = b.note ? `<div class="dim"></div><aside class="ins"><p class="ik">${BULB}<span>${u.principle}</span>${b.note.mod ? `<em>${u.mod} ${b.note.mod}</em>` : ''}</p><h3>${tr(b.note.t)}</h3><p>${tr(b.note.p)}</p></aside>` : '';
+    out.push(`<section class="scr beat" data-s="${si}" style="--glow:${glow}"><p class="chip"><span>${u.chap} ${ci + 1}</span>${tr(c.t)}</p>
+      <div class="box n${panels.length}">${ph}${b.cap ? `<div class="narr-c"><svg class="av" viewBox="8 -6 84 84" aria-hidden="true">${person(NARR, { mood: 'smile' })}</svg><p class="nb">${tr(b.cap)}</p></div>` : ''}</div>${ins}</section>`);
+    // the narrator introduces the scene first, alone and centred; then the scene plays
+    if (b.cap) STEPS.push({ s: si, k: 0, narr: true });
+    if (nb === 0) STEPS.push({ s: si, k: 0 });
+    for (let k = 1; k <= nb; k++) STEPS.push({ s: si, k });
+    if (b.note) STEPS.push({ s: si, k: nb, ins: true });
+    si++;
+  }));
+  const E2 = S.end;
+  out.push(`<section class="scr end" data-s="${si}"><div class="endc"><span class="tag">${BULB}${tr(S.tag)}</span><h2>${u.more}</h2><p>${tr(E2.p)}</p>
+    <a class="btn" href="${E2.link}${LANG === 'it' ? '#it' : ''}" target="_blank" rel="noopener">${u.open} ↗</a>
+    <button type="button" class="again" data-go="0">${u.again}</button><p class="fine">${tr(E2.fine)}</p></div></section>`);
+  STEPS.push({ s: si, k: 0 });
+  return out.join('');
+}
+function render() {
+  document.documentElement.lang = LANG;
+  document.title = tr(STORY.title);
+  const html = screens();
+  const mins = Math.max(2, Math.round(STEPS.length * 4.5 / 60));
+  document.getElementById('story').innerHTML = html.replace('<p class="dur"></p>', `<p class="dur"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${UI[LANG].dur}: ${mins} ${UI[LANG].min}</p>`);
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  const u = UI[LANG]; document.getElementById('prev').setAttribute('aria-label', u.prev); document.getElementById('next').setAttribute('aria-label', u.next);
+  document.getElementById('hint').innerHTML = `<div class="keys">${KEYS}</div><p class="note-y" id="hintnote"></p>`;
+  CUR = Math.min(CUR, STEPS.length - 1); SHOWN = -1; apply();
+}
+const TOUCH = matchMedia('(hover: none) and (pointer: coarse)').matches;
+function hintText(nudging) { const u = UI[LANG]; document.getElementById('hintnote').innerHTML = nudging ? (TOUCH ? u.nudgeT : u.nudgeK) : (TOUCH ? u.touch : u.keys); }
+let nudgeT = 0;
+function nudge() {
+  const h = document.getElementById('hint'), n = document.querySelector('.nav');
+  hintText(true); h.classList.remove('nudge'); n.classList.remove('nudge'); void h.offsetWidth; h.classList.add('nudge'); n.classList.add('nudge');
+  clearTimeout(nudgeT); nudgeT = setTimeout(() => { h.classList.remove('nudge'); n.classList.remove('nudge'); if (CUR === 0) hintText(false); }, 2600);
+}
+function apply() {
+  const st = STEPS[CUR], all = document.querySelectorAll('.scr');
+  if (st.s !== SHOWN) { all.forEach(x => { const on = +x.dataset.s === st.s; x.classList.toggle('on', on); x.setAttribute('aria-hidden', String(!on)); }); SHOWN = st.s; }
+  const scr = all[st.s];
+  scr.querySelectorAll('.bub[data-k]').forEach(b => b.classList.toggle('in', +b.dataset.k <= st.k));
+  scr.classList.toggle('insight', !!st.ins);
+  scr.classList.toggle('narr-on', !!st.narr);
+  document.getElementById('prev').disabled = CUR === 0;
+  document.getElementById('next').disabled = CUR === STEPS.length - 1;
+  document.body.classList.toggle('at-start', CUR === 0);
+  if (!document.getElementById('hint').classList.contains('nudge')) hintText(false);
+  document.getElementById('prog').style.transform = `scaleX(${STEPS.length > 1 ? CUR / (STEPS.length - 1) : 0})`;
+}
+function go(i) { i = Math.max(0, Math.min(STEPS.length - 1, i)); if (i === CUR) return; CUR = i; apply(); }
+function init() {
+  const h = location.hash;
+  let lg = h === '#en' ? 'en' : h === '#it' ? 'it' : null;
+  if (!lg) { try { lg = localStorage.getItem('comic-lang'); } catch (e) {} }
+  LANG = lg === 'en' ? 'en' : 'it';
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    LANG = b.dataset.lang; try { localStorage.setItem('comic-lang', LANG); } catch (e) {}
+    try { history.replaceState(null, '', '#' + LANG); } catch (e) {}
+    render();
+  }));
+  document.getElementById('prev').addEventListener('click', () => go(CUR - 1));
+  document.getElementById('next').addEventListener('click', () => go(CUR + 1));
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) { go(+g.dataset.go); return; }
+    if (!TOUCH && !e.target.closest('button, a, .lang')) nudge();
+  });
+  const QUIET = ['Tab', 'Shift', 'Alt', 'Control', 'Meta', 'CapsLock', 'Escape', 'Enter'];
+  addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(CUR + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(CUR - 1); }
+    else if (!QUIET.includes(e.key)) { e.preventDefault(); nudge(); }
+  });
+  let wheelT = 0;
+  addEventListener('wheel', () => { const t = Date.now(); if (t - wheelT > 900) { wheelT = t; nudge(); } }, { passive: true });
+  let sx = 0, sy = 0, t0 = 0, onBtn = false;
+  addEventListener('touchstart', e => { const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); onBtn = !!e.target.closest('button, a, .lang'); }, { passive: true });
+  addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && Date.now() - t0 < 800) go(CUR + (dx < 0 ? 1 : -1));
+    else if (!onBtn) nudge();
+  }, { passive: true });
+  render();
+}
+
+const CAST = {
+  sara: { name: 'Sara', role: { it: 'Guida il team di un hotel', en: 'Leads a hotel team' }, skin: '#f1cba8', hair: '#4a2f22', style: 'bun', shirt: '#7fa3c7', badge: true },
+  luca: { name: 'Luca', role: { it: 'Receptionist, vede i problemi', en: 'Receptionist, spots problems' }, skin: '#d9a882', hair: '#2b2520', style: 'short', shirt: '#8fbf8a', glasses: true, badge: true },
+  anna: { name: 'Anna', role: { it: 'Turno di notte', en: 'Night shift' }, skin: '#a8795a', hair: '#2a1d16', style: 'curly', shirt: '#b8a0d6', badge: true },
+  paolo: { name: 'Paolo', role: { it: 'Concierge da vent\'anni', en: 'Concierge for twenty years' }, skin: '#efc9a6', hair: '#a9a29a', style: 'side', shirt: '#9a7b5f', beard: true, outfit: 'suit' },
+  giulia: { name: 'Giulia', role: { it: 'Appena assunta', en: 'Just hired' }, skin: '#f4d4b8', hair: '#c4833f', style: 'long', shirt: '#f0a868', badge: true },
+  star: { skin: '#e7c3a0', hair: '#d7b35a', style: 'long', shirt: '#e88aa8' }
+};
+const H = (it, en) => ({ it, en });
+
+const STORY = {
+  hello: H('Ciao, mi chiamo Marvin! Sono qui per raccontarti a fumetti cosa ho imparato nel corso Managing Happiness di Arthur C. Brooks (HarvardX): la felicità non è un\'emozione da inseguire, ma qualcosa che si gestisce, da soli e in un team. Seguiamo Sara per una settimana.', 'Hi, my name is Marvin! I\'m here to tell you, as a comic, what I learned in Arthur C. Brooks\'s Managing Happiness course (HarvardX): happiness isn\'t a feeling to chase, it\'s something you manage, on your own and in a team. Let\'s follow Sara for a week.'),
+  hero: 'sara',
+  tag: H('Psicologia della leadership', 'Leadership psychology'),
+  tagline: H('…cosa rende davvero felice un team.', '…what really makes a team happy.'),
+  kicker: H('Una storia a fumetti', 'A comic story'),
+  title: H('Il lunedì di Sara', 'Sara\'s Monday'),
+  sub: H('Sara guida un team in un hotel. In sei capitoli, quello che ho imparato nel corso Managing Happiness di Arthur C. Brooks (HarvardX), raccontato con una settimana qualunque.',
+         'Sara leads a team at a hotel. In six chapters, what I learned in Arthur C. Brooks\'s Managing Happiness course (HarvardX), told through an ordinary week.'),
+  chapters: [
+    { t: H('La felicità non è un\'emozione', 'Happiness is not a feeling'), beats: [
+      { cap: H('Lunedì mattina. Sara ha appena saputo dell\'aumento.', 'Monday morning. Sara has just heard about her raise.'),
+        panel: { scene: 'office', chars: [{ c: 'sara', x: 150, mood: 'laugh', pose: 'cheer' }], extras: E.confetti(90, 40) + E.coin(250, 150) + E.coin(276, 168),
+          bubbles: [{ x: 200, y: 22, w: 180, tail: 190, t: H('Finalmente! <b>Adesso sì</b> che sarò felice.', 'Finally! <b>Now</b> I\'ll be happy.') }] } },
+      { cap: H('Tre mesi dopo.', 'Three months later.'),
+        panel: { scene: 'office', chars: [{ c: 'sara', x: 150, mood: 'tired', pose: 'hold', prop: 'cup' }], extras: E.clock(330, 160, ''),
+          bubbles: [{ x: 196, y: 14, w: 190, tail: 186, think: true, t: H('Bello l\'aumento… ma ormai è normale. Il prossimo quando arriva?', 'The raise was nice… but it\'s normal now. When\'s the next one?') }] },
+        note: { mod: 1, t: H('Adattamento edonico', 'Hedonic adaptation'), p: H('Un evento bello, come un premio o un aumento, dà una spinta forte ma breve: dopo qualche settimana si torna al livello di prima. Per questo inseguire la sensazione non basta.', 'A good event, like a bonus or a raise, gives a strong but short boost: after a few weeks you are back where you started. That is why chasing the feeling is not enough.') } },
+      { cap: H('Intanto, ogni giorno alle 13, Luca passa a chiamarla.', 'Meanwhile, every day at 1 pm, Luca comes by for her.'),
+        panel: { scene: 'outside', chars: [{ c: 'sara', x: 140, mood: 'happy' }, { c: 'luca', x: 260, mood: 'smile', pose: 'wave', flip: true }],
+          bubbles: [{ x: 210, y: 14, w: 170, tail: 260, t: H('Solito giro del parco?', 'The usual walk round the park?') }, { x: 18, y: 30, w: 170, tail: 140, t: H('È il momento migliore della giornata.', 'Best part of my day.') }] },
+        note: { mod: 1, t: H('Le abitudini restano', 'Habits last'), p: H('Le emozioni sono il profumo del pranzo, non il pranzo. Un evento passa; un\'abitudine, come una passeggiata con un collega, cresce piano e non si spegne. La felicità si gestisce come la salute: con le abitudini.', 'Feelings are the smell of lunch, not the lunch. An event fades; a habit, like a walk with a colleague, grows slowly and doesn\'t wear off. Happiness is managed like health: through habits.') } }
+    ] },
+    { t: H('Le emozioni sono spie, non ordini', 'Emotions are warning lights, not orders'), beats: [
+      { cap: H('Martedì. Sara presenta il nuovo piano dei turni.', 'Tuesday. Sara presents the new shift plan.'),
+        panel: { scene: 'meeting', behind: E.board(140, 14, 130, 86, [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => `<rect x="${12 + c * 22}" y="${12 + r * 17}" width="18" height="13" rx="2" fill="${(r + c) % 3 ? '#dfe9f3' : '#7fa3c7'}"/>`).join('')).join('')),
+          chars: [{ c: 'sara', x: 110, mood: 'smile', pose: 'point' }, { c: 'luca', x: 320, mood: 'worried', pose: 'cross', flip: true }],
+          bubbles: [{ x: 234, y: 12, w: 160, tail: 318, t: H('Sulla carta funziona. Ma ad agosto metà team è in ferie.', 'It works on paper. But half the team is on leave in August.') }] } },
+      { cap: H('Sara sente salire il calore. Prima ancora di pensare.', 'Sara feels the heat rising. Before she can even think.'),
+        panel: { scene: 'plain', bgc: '#fbe0d6', chars: [{ c: 'sara', x: 200, mood: 'angry', pose: 'hips' }], extras: E.alarm(80, 70) + E.alarm(330, 90), label: H('Amigdala: allarme acceso', 'Amygdala: alarm on'),
+          bubbles: [{ x: 228, y: 14, w: 160, tail: 230, think: true, t: H('Ma perché deve <b>sempre</b> criticare?!', 'Why does he <b>always</b> have to criticise?!') }] } },
+      { cap: H('Poi fa un respiro.', 'Then she takes a breath.'),
+        panel: { scene: 'plain', bgc: '#e2eef6', chars: [{ c: 'sara', x: 200, mood: 'thinking', pose: 'think' }], extras: E.hose(80, 80), label: H('Arriva il vigile del fuoco', 'The firefighter arrives'),
+          bubbles: [{ x: 224, y: 14, w: 166, tail: 226, think: true, t: H('Aspetta. C\'è davvero un incendio, o è solo l\'allarme?', 'Wait. Is there really a fire, or is it just the alarm?') }] },
+        note: { mod: 2, t: H('L\'allarme e il vigile del fuoco', 'The alarm and the firefighter'), p: H('L\'amigdala scatta prima che tu possa pensare; la corteccia prefrontale arriva dopo e controlla se l\'incendio c\'è davvero. Guardare l\'emozione da fuori (metacognizione) lascia decidere il vigile, non l\'allarme.', 'The amygdala fires before you can think; the prefrontal cortex arrives later and checks whether there really is a fire. Watching the emotion from the outside (metacognition) lets the firefighter decide, not the alarm.') } },
+      { panel: { scene: 'meeting', chars: [{ c: 'sara', x: 120, mood: 'smile', pose: 'shrug' }, { c: 'luca', x: 300, mood: 'surprised', flip: true }],
+          bubbles: [{ x: 14, y: 12, w: 196, tail: 120, t: H('Hai ragione. Mi aiuti a trovare tutti i punti deboli?', 'You\'re right. Will you help me find all the weak spots?') }, { x: 236, y: 40, w: 150, tail: 300, t: H('Davvero? Ok, ci sto!', 'Really? OK, I\'m in!') }] },
+        note: { mod: 2, t: H('Ogni profilo serve', 'Every profile has a role'), p: H('Emozioni positive e negative sono due manopole separate. Luca è un “poeta”: sensibile, vede per primo cosa non va. Un team non ha bisogno che siano tutti entusiasti.', 'Positive and negative emotions are two separate dials. Luca is a “poet”: sensitive, the first to see what is wrong. A team doesn\'t need everyone to be an enthusiast.') } }
+    ] },
+    { t: H('La felicità si costruisce in compagnia', 'Happiness is built together'), beats: [
+      { cap: H('Anna fa il turno di notte da un anno. Con il team parla solo in chat.', 'Anna has worked nights for a year. She only talks to the team on chat.'),
+        panel: { scene: 'night', chars: [{ c: 'anna', x: 230, mood: 'sad', pose: 'phone' }],
+          bubbles: [{ x: 18, y: 14, w: 170, tail: 210, think: true, t: H('Se sparissi, se ne accorgerebbero?', 'If I disappeared, would anyone notice?') }] },
+        note: { mod: 4, t: H('La solitudine pesa', 'Loneliness weighs'), p: H('Il paragone che si usa spesso è circa 15 sigarette al giorno. E non vuol dire stare da soli: si può essere soli anche in mezzo agli altri, se non c\'è nessuno con cui parlare davvero.', 'The comparison often used is about 15 cigarettes a day. And it doesn\'t mean being alone: you can be lonely among people, if there is no one to really talk to.') } },
+      { cap: H('Sara se ne accorge. Giovedì arriva prima della fine del turno di Anna.', 'Sara notices. On Thursday she arrives before Anna\'s shift ends.'),
+        panel: { scene: 'cafe', chars: [{ c: 'sara', x: 120, mood: 'smile', pose: 'hold', prop: 'cup' }, { c: 'anna', x: 290, mood: 'happy', pose: 'hold', prop: 'cup', flip: true }], extras: E.croissants(205, 186) + E.heart(205, 120, 1.2),
+          bubbles: [{ x: 12, y: 12, w: 190, tail: 120, t: H('Ho portato i cornetti. Com\'è la notte, davvero?', 'I brought croissants. How are nights, really?') }, { x: 222, y: 30, w: 168, tail: 290, t: H('Lunga. Grazie di essere venuta.', 'Long. Thanks for coming.') }] },
+        note: { mod: 3, t: H('Le relazioni contano più di tutto', 'Relationships matter most'), p: H('Lo studio più lungo sulla felicità, a Harvard dal 1938, dice che il miglior indicatore di una vita sana e felice è la qualità delle relazioni. E dal vivo vale più che in chat: lo sguardo crea fiducia.', 'The longest study on happiness, at Harvard since 1938, says the best predictor of a healthy, happy life is the quality of relationships. And in person beats chat: eye contact builds trust.') } }
+    ] },
+    { t: H('Il confronto ruba la gioia', 'Comparison steals joy'), beats: [
+      { cap: H('Giovedì sera. Sara scorre il telefono.', 'Thursday night. Sara scrolls her phone.'),
+        panel: { scene: 'home', chars: [{ c: 'sara', x: 150, mood: 'sad', pose: 'phone' }], extras: () => E.screen(262, 40, 110, 140, E.text(49, 30, '🏆', { s: 26, a: 'middle' }) + E.text(49, 58, H('Promossa', 'Promoted'), { s: 15, a: 'middle' }) + E.text(49, 76, H('direttrice!', 'to director!'), { s: 15, a: 'middle' }) + E.heart(30, 100) + E.text(44, 105, '1.204', { s: 13 })),
+          bubbles: [{ x: 20, y: 12, w: 200, tail: 150, think: true, t: H('Ha la mia età ed è già direttrice. E io?', 'She\'s my age and already a director. And me?') }] } },
+      { panels: [
+        { scene: 'home', label: H('Il mio dietro le quinte', 'My behind the scenes'), chars: [{ c: 'sara', x: 200, mood: 'tired', pose: 'hold', prop: 'cup' }], extras: E.zz(250, 110) },
+        { scene: 'plain', bgc: '#fff1c9', label: H('Il loro spettacolo', 'Their highlight reel'), chars: [{ c: 'star', x: 200, mood: 'laugh', pose: 'cheer' }], extras: E.sparkle(90, 80, 1.4) + E.sparkle(320, 70, 1.2) + E.sparkle(300, 160) + E.sparkle(110, 170, .9) }
+      ], note: { mod: 4, t: H('Dietro le quinte contro spettacolo', 'Behind the scenes versus highlight reel'), p: H('Confrontiamo tutta la nostra vita, giornate storte comprese, con i momenti migliori degli altri. Il consiglio di Brooks: confrontati con te stessa di un anno fa, non con gli altri.', 'We compare our whole life, bad days included, with other people\'s best moments. Brooks\'s advice: compare yourself with who you were a year ago, not with others.') } }
+    ] },
+    { t: H('Dare rende più felici', 'Giving makes you happier'), beats: [
+      { cap: H('Venerdì. Arriva un bonus di 100 euro.', 'Friday. A €100 bonus comes in.'),
+        panel: { scene: 'office', chars: [{ c: 'sara', x: 200, mood: 'thinking', pose: 'think' }], extras: E.coin(90, 120) + E.coin(110, 140) + E.coin(84, 156),
+          bubbles: [{ x: 222, y: 14, w: 168, tail: 222, think: true, t: H('Scarpe nuove… o colazione per tutto il team?', 'New shoes… or breakfast for the whole team?') }] } },
+      { cap: H('Lunedì.', 'Monday.'),
+        panel: { scene: 'cafe', chars: [{ c: 'luca', x: 70, mood: 'surprised', s: .85 }, { c: 'sara', x: 165, mood: 'happy', pose: 'hold', prop: 'tray' }, { c: 'anna', x: 255, mood: 'happy', s: .85, flip: true }, { c: 'paolo', x: 340, mood: 'laugh', s: .85, flip: true }],
+          bubbles: [{ x: 10, y: 10, w: 150, tail: 70, t: H('Colazione offerta? Cosa festeggiamo?', 'Free breakfast? What are we celebrating?') }, { x: 186, y: 14, w: 200, tail: 190, t: H('Che siete bravi. Mi basta.', 'That you\'re good at this. That\'s enough.') }] },
+        note: { mod: 5, t: H('Spendere per gli altri', 'Spending on others'), p: H('In un esperimento noto, chi spendeva una piccola somma per qualcun altro era più felice a fine giornata di chi la spendeva per sé, con 5 come con 20 dollari. Soldi, potere e fama promettono molto; la generosità mantiene.', 'In a well-known experiment, people who spent a small sum on someone else were happier by the end of the day than those who spent it on themselves, with 5 dollars as with 20. Money, power and fame promise a lot; generosity delivers.') } }
+    ] },
+    { t: H('Da innovatore a mentore', 'From innovator to mentor'), beats: [
+      { cap: H('Paolo fa il concierge da vent\'anni. Il nuovo gestionale lo mette in difficoltà.', 'Paolo has been the concierge for twenty years. The new system is giving him a hard time.'),
+        panel: { scene: 'desk', behind: () => E.screen(250, 70, 120, 84, E.text(54, 30, '⚙ ⚙ ⚙', { s: 16, a: 'middle', c: '#7a7064' }) + E.text(54, 56, H('Menu 3 di 9', 'Menu 3 of 9'), { s: 14, a: 'middle' })), chars: [{ c: 'paolo', x: 150, mood: 'worried', pose: 'shrug' }],
+          bubbles: [{ x: 14, y: 12, w: 220, tail: 150, t: H('Questi menu cambiano ogni settimana…', 'These menus change every week…') }] } },
+      { cap: H('Sara ha un\'idea.', 'Sara has an idea.'),
+        panel: { scene: 'desk', chars: [{ c: 'sara', x: 110, mood: 'smile', pose: 'point' }, { c: 'paolo', x: 300, mood: 'surprised', flip: true }],
+          bubbles: [{ x: 10, y: 10, w: 230, tail: 110, t: H('Paolo, Giulia è appena arrivata. Le insegneresti tu come si accoglie un ospite?', 'Paolo, Giulia has just started. Would you teach her how to welcome a guest?') }, { x: 262, y: 60, w: 128, tail: 300, t: H('Io? Volentieri!', 'Me? Gladly!') }] } },
+      { cap: H('Un mese dopo.', 'A month later.'),
+        panel: { scene: 'desk', chars: [{ c: 'paolo', x: 120, mood: 'happy', pose: 'point' }, { c: 'giulia', x: 290, mood: 'smile', flip: true }],
+          bubbles: [{ x: 210, y: 10, w: 184, tail: 290, t: H('Come fai a ricordarti il nome di tutti gli ospiti?', 'How do you remember every guest\'s name?') }, { x: 10, y: 34, w: 180, tail: 120, t: H('Vent\'anni di trucchi. Te li passo tutti.', 'Twenty years of tricks. I\'ll pass them all on.') }] },
+        note: { mod: 6, t: H('Due tipi di intelligenza', 'Two kinds of intelligence'), p: H('L\'intelligenza fluida (velocità, idee nuove) cala presto. Quella cristallizzata (esperienza, saper insegnare) continua a crescere. Il passaggio da innovatore a mentore valorizza chi ha più esperienza, e il team ci guadagna.', 'Fluid intelligence (speed, new ideas) declines early. Crystallised intelligence (experience, the ability to teach) keeps growing. Moving from innovator to mentor gives experienced people their due, and the team gains.') } },
+      { cap: H('Venerdì sera. Sara scrive due domande sul suo quaderno.', 'Friday night. Sara writes two questions in her notebook.'),
+        panel: { scene: 'home', chars: [{ c: 'sara', x: 200, mood: 'thinking', pose: 'write', prop: 'notebook' }], extras: E.heart(330, 60, 1.2) + E.sparkle(70, 60),
+          bubbles: [{ x: 10, y: 10, w: 176, tail: 180, think: true, t: H('Perché faccio questo lavoro?', 'Why do I do this job?') }, { x: 222, y: 40, w: 168, tail: 222, think: true, t: H('Per chi conto?', 'Who do I matter to?') }] },
+        note: { mod: 6, t: H('Coerenza, scopo, importanza', 'Coherence, purpose, significance'), p: H('Il significato nasce da tre cose: la vita ha senso per te, hai una direzione, conti per qualcuno. Se le risposte non arrivano subito va bene: conta continuare a farsi le domande.', 'Meaning comes from three things: your life makes sense to you, you have a direction, you matter to someone. If the answers don\'t come at once, that\'s fine: what counts is to keep asking.') } }
+    ] }
+  ],
+  end: {
+    p: H('La storia di Sara racconta solo una parte del corso. Nel riassunto interattivo trovi tutti e sei i moduli di Managing Happiness, con schemi, esempi pratici e cursori da provare, in italiano e in inglese.', 'Sara\'s story covers only part of the course. In the interactive summary you\'ll find all six modules of Managing Happiness, with diagrams, practical examples and sliders to try, in English and Italian.'),
+    link: 'https://marvinbonazzo.github.io/happiness-in-leadership/',
+    fine: H('Storia, personaggi e disegni sono inventati per raccontare quello che ho imparato nel corso, finanziato dal Learning Budget di Bob W. Non affiliato con Harvard o HarvardX. Marvin.', 'Story, characters and drawings are made up to tell what I learned in the course, funded by Bob W.\'s Learning Budget. Not affiliated with Harvard or HarvardX. Marvin.')
+  }
+};
+
+init();
+</script>
+</body>
+</html>
