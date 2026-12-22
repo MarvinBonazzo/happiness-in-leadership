@@ -244,6 +244,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
 <body>
 <div class="blob a"></div><div class="blob b"></div>
 
+<main id="home">
 <section class="intro">
   <div>
     <h1>Happiness in Leadership</h1>
@@ -318,11 +319,13 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </div>
 </section>
 
+</main>
+
 <div class="topbar"><button type="button" class="pill glass xbtn" id="xclose" data-close hidden>Close ✕</button><div class="lang glass" role="group" aria-label="Lingua / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div></div>
 
 <div class="counter glass" id="counter">01 / 07</div>
 
-<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Modulo">
+<div class="panel" id="panel" role="dialog" aria-label="Modulo">
   <div class="sheet" id="sheet" tabindex="-1"></div>
 </div>
 
@@ -586,6 +589,14 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
   window.__arrivedT = setTimeout(() => root.classList.remove('arrived'), 4200);
 })();
 
+// what lies under an open module, or under the comic, can't be reached with Tab or by a screen reader
+window.HLinert = () => {
+  const comic = !!window.HLcomic, mod = Panel.open;
+  document.getElementById('home').inert = comic || mod;
+  document.querySelector('.topbar').inert = comic;
+  document.getElementById('panel').inert = comic || !mod;
+};
+
 // opened modules
 const Panel = (() => {
   const panel = document.getElementById('panel'), sheet = document.getElementById('sheet');
@@ -626,14 +637,14 @@ const Panel = (() => {
     sheet.innerHTML = document.getElementById('t' + n + (lg === 'en' ? 'en' : '')).innerHTML + `<div class="pnav">${prev}${next}</div>`;
     wire();
     xbtn.textContent = T[lg].close; xbtn.hidden = false;
-    if (!open) { back = document.activeElement; document.body.style.overflow = 'hidden'; open = true; }
+    if (!open) { back = document.activeElement; document.body.style.overflow = 'hidden'; open = true; window.HLinert(); }
     panel.scrollTop = keepScroll ? y : 0;
     panel.setAttribute('aria-label', names[n]);
     if (!keepScroll) sheet.focus({ preventScroll: true });
   }
   function hide() {
     if (!open) return;
-    panel.classList.remove('on'); document.body.style.overflow = ''; open = false; xbtn.hidden = true;
+    panel.classList.remove('on'); document.body.style.overflow = ''; open = false; xbtn.hidden = true; window.HLinert();
     if (kb && back && back !== document.body) back.focus({ preventScroll: true }); else document.activeElement && document.activeElement.blur();
   }
   // the address follows the open module (#modulo-3), so the phone's back button closes it
@@ -717,26 +728,38 @@ const Panel = (() => {
 // "Watch the comic" in the top bar opens it again. A direct link to a module (#modulo-3) skips it.
 (() => {
   const html = document.documentElement;
+  // once seen (or skipped), it doesn't open again until the tab is closed: a reload or a "back" goes to the summary
+  const KEY = 'comic-seen:' + location.pathname;
+  const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'pill glass comic-btn';
   btn.innerHTML = '<span class="it"><span class="l">↺ Rivedi il fumetto</span><span class="s">↺ Fumetto</span></span><span class="en"><span class="l">↺ Watch the comic</span><span class="s">↺ Comic</span></span>';
   const bar = document.querySelector('.topbar'); if (bar) bar.insertBefore(btn, bar.firstChild);
-  let layer = null, frame = null, before = '';
+  let layer = null, frame = null, before = '', pushed = false, after = null;
   function open() {
     if (layer) return;
     const lg = html.classList.contains('en') ? 'en' : 'it';
     layer = document.createElement('div'); frame = document.createElement('iframe');
     layer.className = 'comic-layer'; frame.src = 'fumetto.html#' + lg; frame.title = lg === 'it' ? 'Fumetto' : 'Comic';
-    layer.appendChild(frame); document.body.appendChild(layer);
+    layer.appendChild(frame); document.body.appendChild(layer); window.HLcomic = true; window.HLinert();
     before = document.body.style.overflow; document.body.style.overflow = 'hidden';
     frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (e) {} });
   }
+  // opened from the button it has its own step in the history, so the phone's back button closes it
   function close(l) {
     if (!layer) return;
+    if (pushed) { after = l; history.back(); return; }
+    finish(l);
+  }
+  function finish(l) {
+    const again = !!after || pushed; pushed = false; after = null;
     if (window.HLsetLang) window.HLsetLang(l);
-    try { history.replaceState(null, '', location.pathname + location.search + (l === 'it' ? '#it' : '')); } catch (err) {}
-    const old = layer; layer = null; frame = null;
+    if (Panel.open) Panel.syncHash(l);
+    else { try { history.replaceState(null, '', location.pathname + location.search + (l === 'it' ? '#it' : '')); } catch (err) {} }
+    try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
+    const old = layer; layer = null; frame = null; window.HLcomic = false; window.HLinert();
     old.classList.add('out'); document.body.style.overflow = before;
+    if (Panel.open || again) { setTimeout(() => old.remove(), 500); window.focus(); btn.focus({ preventScroll: true }); return; }
     // play the summary's title animation again now that it can be seen (it ran under the comic on load)
     if (scrollY < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       html.classList.remove('arrived'); void html.offsetWidth; html.classList.add('arrived');
@@ -744,12 +767,17 @@ const Panel = (() => {
     }
     setTimeout(() => old.remove(), 500); window.focus();
   }
-  btn.addEventListener('click', e => { e.preventDefault(); if (document.querySelector('.panel.on') && window.history) { const c = document.getElementById('xclose'); if (c) c.click(); } open(); });
+  btn.addEventListener('click', () => { if (layer) return; try { history.pushState({ comic: 1 }, ''); pushed = true; } catch (e) {} open(); });
+  addEventListener('popstate', () => {
+    if (!layer || !(pushed || after)) return;
+    let l = after; if (!l) { try { l = frame.contentDocument.documentElement.lang; } catch (e) {} }
+    finish(l === 'it' ? 'it' : 'en');
+  });
   addEventListener('message', e => {
     if (!frame || e.source !== frame.contentWindow || !e.data || e.data.type !== 'comic-skip') return;
     close(e.data.lang === 'en' ? 'en' : 'it');
   });
-  if (!/^#(module|modulo)-\d+$/.test(location.hash)) open();
+  if (!/^#(module|modulo)-\d+$/.test(location.hash) && !seen()) open();
 })();
 </script>
 <!-- /comic-layer -->

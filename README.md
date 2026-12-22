@@ -21,7 +21,7 @@ The page opens with a short comic that tells the same lessons step by step (clic
 
 - A single HTML file, no dependencies
 - The Figtree font, loaded from Google Fonts
-- No data is stored, except the chosen language in your browser
+- No data is stored, except the chosen language in your browser (and, until you close the tab, that you have already seen the comic)
 
 ## Note
 
