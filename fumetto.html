@@ -57,6 +57,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 /* bubbles appear one at a time */
 .panel{position:relative;container-type:inline-size}
 .bub{position:absolute;margin:0;background:#fff;border:max(1.5px,.6cqw) solid var(--ink);border-radius:4cqw;padding:1.75cqw 2.75cqw 2cqw;font-family:"Patrick Hand",Figtree,sans-serif;font-size:3.875cqw;line-height:1.2;color:var(--ink);opacity:0;transform:translateY(2cqw) scale(.96);transform-origin:var(--tx) 100%;transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1.2)}
+.bub:not(.in){visibility:hidden}
 .bub.in{opacity:1;transform:none}
 @media(max-width:520px){.bub{font-size:4.4cqw;line-height:1.12;padding:1.5cqw 2.2cqw 1.7cqw}}
 .bub b{color:var(--acc);font-weight:400}
@@ -72,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 .ins{position:absolute;z-index:4;right:max(16px,5vw);top:50%;width:min(420px,calc(100% - 32px));background:#fff;color:var(--ink);border-radius:16px;padding:18px 20px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 16px));transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
 .insight .dim{opacity:1}
 .insight .ins{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-.ik{display:flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:6px}
+.ik{display:flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 80%,#000);font-weight:700;margin-bottom:6px}
 .ik svg{width:18px;height:18px}
 .ik em{margin-left:auto;font-style:normal;font-weight:500;letter-spacing:.04em;text-transform:none;font-size:.78rem;color:#7a7064;border:1px solid #d9d2c5;border-radius:999px;padding:2px 9px}
 .ins h3{font-size:1.45rem;font-weight:800;line-height:1.15;margin-bottom:8px;letter-spacing:-.01em}
@@ -113,24 +114,26 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 @keyframes keyflash{50%{fill:#ffe14d}}
 @keyframes keybump{50%{transform:scale(1.08)}}
 @media(hover:none) and (pointer:coarse){.hint .keys{display:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* end */
 .endc{display:grid;justify-items:center;text-align:center;gap:16px;max-width:620px}
 .endc h2{font-weight:800;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
 .endc>p:not(.fine){font-size:1.12rem;line-height:1.55;color:var(--txt-soft)}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:1.06rem;box-shadow:0 14px 30px -12px color-mix(in srgb,var(--acc) 80%,transparent);transition:transform .2s}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border-radius:999px;background:color-mix(in srgb,var(--acc) 84%,#000);color:#fff;text-decoration:none;font-weight:700;font-size:1.06rem;box-shadow:0 14px 30px -12px color-mix(in srgb,var(--acc) 80%,transparent);transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .again{font:inherit;font-size:.95rem;color:var(--txt-soft);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
-.fine{font-size:.76rem;line-height:1.5;color:rgba(244,239,230,.45);max-width:60ch}
+.fine{font-size:.76rem;line-height:1.5;color:var(--txt-soft);max-width:60ch}
 .scr.end{overflow-y:auto;place-items:safe center}
 @media(max-height:480px){.scr.end{padding-top:72px}.endc{gap:10px}.endc h2{font-size:1.9rem}}
 /* nav: a click or a tap goes on, on the left edge it goes back (no visible buttons) */
 #story{cursor:pointer}.scr.end{cursor:default}
-@media(prefers-reduced-motion:reduce){.narr-c,.narr-on .narr-c,.box::after,.scr,.scr.on,.dim,.ins,.insight .ins,.bub{transition:none}.bub{transform:none}.hint.nudge .kb{animation:none}.prog{transition:none}}
+@media(prefers-reduced-motion:reduce){.narr-c,.narr-on .narr-c,.box::after,.scr,.scr.on,.dim,.ins,.insight .ins,.bub{transition:none}.bub{transform:none}.hint.nudge .kb,.hint .kl,.hint .kr{animation:none!important}.prog{transition:none}}
 </style>
 </head>
 <body class="at-start">
 <div class="topbar"><a class="skip to-summary" id="skip" href="./"></a><div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
-<main id="story" aria-live="polite"></main>
+<main id="story"></main>
+<p class="vh" id="say" aria-live="polite"></p>
 <div class="hint" id="hint" aria-hidden="true"></div>
 <div class="prog" id="prog"></div>
 <script>
@@ -245,7 +248,7 @@ function panel(p) {
   const chars = (p.chars || []).filter(ch => !ch.fore).map(ch => placed(ch, sc)).join('');
   const fore = (p.chars || []).filter(ch => ch.fore).map(ch => placed(ch, {})).join('');
   const label = p.label ? `<div class="plab">${tr(p.label)}</div>` : '';
-  const svg = `<svg viewBox="0 0 400 260" role="img" aria-label="${esc((p.bubbles || []).map(b => tr(b.t).replace(/<[^>]+>/g, '')).join(' · '))}"><rect width="400" height="260" fill="${bg}"/>${sc.back()}${p.zoom ? `<g transform="translate(22 22) scale(1.48)">${tr(p.zoom)}</g>` : ''}${tr(p.behind) || ''}${chars}${sc.front()}${fore}${tr(p.extras) || ''}</svg>`;
+  const svg = `<svg viewBox="0 0 400 260" ${p.zoom ? `role="img" aria-label="${tr(p.zoom).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replace(/"/g, '&quot;')}"` : 'aria-hidden="true"'}><rect width="400" height="260" fill="${bg}"/>${sc.back()}${p.zoom ? `<g transform="translate(22 22) scale(1.48)">${tr(p.zoom)}</g>` : ''}${tr(p.behind) || ''}${chars}${sc.front()}${fore}${tr(p.extras) || ''}</svg>`;
   return `<figure class="panel">${svg}${(p.bubbles || []).map(bubble).join('')}${label}</figure>`;
 }
 
@@ -321,6 +324,9 @@ function apply() {
   scr.querySelectorAll('.bub[data-k]').forEach(b => b.classList.toggle('in', +b.dataset.k <= st.k));
   scr.classList.toggle('insight', !!st.ins);
   scr.classList.toggle('narr-on', !!st.narr);
+  // what has just appeared is read out by screen readers
+  const said = st.narr ? scr.querySelector('.narr-c .nb') : st.ins ? scr.querySelector('.ins') : st.k ? scr.querySelector(`.bub[data-k="${st.k}"]`) : scr.querySelector('.hello, .endc h2');
+  document.getElementById('say').textContent = said ? said.textContent : (scr.querySelector('svg[aria-label]') || scr).getAttribute('aria-label') || '';
   document.body.classList.toggle('at-start', CUR === 0);
   if (!document.getElementById('hint').classList.contains('nudge')) hintText(false);
   document.getElementById('prog').style.transform = `scaleX(${STEPS.length > 1 ? CUR / (STEPS.length - 1) : 0})`;
