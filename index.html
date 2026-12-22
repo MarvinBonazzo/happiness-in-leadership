@@ -5,6 +5,17 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happiness in Leadership</title>
+<meta name="description" content="What I learned in Managing Happiness by Arthur C. Brooks (HarvardX): a short comic and an interactive summary, in English and Italian.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4ede1'/%3E%3Cg fill='none' stroke='%23b38a2c' stroke-width='2.2'%3E%3Ccircle cx='12.5' cy='13' r='6.5'/%3E%3Ccircle cx='19.5' cy='13' r='6.5'/%3E%3Ccircle cx='16' cy='19' r='6.5'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happiness in Leadership">
+<meta property="og:description" content="What I learned in Managing Happiness by Arthur C. Brooks (HarvardX): a short comic and an interactive summary, in English and Italian.">
+<meta property="og:url" content="https://marvinbonazzo.github.io/happiness-in-leadership/">
+<meta property="og:image" content="https://marvinbonazzo.github.io/happiness-in-leadership/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -212,7 +223,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px;
 .panel.on::before{content:"";position:sticky;top:0;display:block;height:80px;margin-bottom:-80px;z-index:2;pointer-events:none;background:linear-gradient(var(--tint,#f4ede1) 50%,transparent)}
 /* readable on every pastel: darker small labels, darker ground behind white text */
 .panel{--ink-soft:#5f564b}
-.rr b,.ctl label span,.bar3 div[style*="var(--acc)"]{background:color-mix(in srgb,var(--acc) 80%,#2a2118)!important}
+.rr b,.ctl label span,.bar3 div[style*="var(--acc)"]{background:color-mix(in srgb,var(--acc) 74%,#2a2118)!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <style id="home-colors">
@@ -328,9 +339,9 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
 
 </main>
 
-<div class="topbar"><button type="button" class="pill glass xbtn" id="xclose" data-close hidden>Close ✕</button><div class="lang glass" role="group" aria-label="Lingua / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div></div>
+<header class="topbar"><button type="button" class="pill glass xbtn" id="xclose" data-close hidden>Close ✕</button><div class="lang glass" role="group" aria-label="Lingua / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div></header>
 
-<div class="counter glass" id="counter">01 / 07</div>
+<div class="counter glass" id="counter" aria-hidden="true">01 / 07</div>
 
 <div class="panel" id="panel" role="dialog" aria-label="Modulo">
   <div class="sheet" id="sheet" tabindex="-1"></div>

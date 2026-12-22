@@ -19,7 +19,7 @@ The page opens with a short comic that tells the same lessons step by step (clic
 
 ## How it's made
 
-- A single HTML file, no dependencies
+- Two HTML files (the page and its comic), no dependencies; `preview.jpg` is the picture shown when the link is shared
 - The Figtree font, loaded from Google Fonts
 - No data is stored, except the chosen language in your browser (and, until you close the tab, that you have already seen the comic)
 
