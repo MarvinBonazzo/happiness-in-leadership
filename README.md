@@ -8,7 +8,7 @@ An interactive summary of what I learned in **Managing Happiness**, the course b
 
 ## The comic
 
-The page opens with a short comic that tells the same lessons step by step (use the ← → arrow keys, or swipe on a phone). The **Go straight to the summary** button, top right, skips it. **Watch the comic**, top right on the summary, opens it again. The comic on its own: [fumetto.html](https://marvinbonazzo.github.io/happiness-in-leadership/fumetto.html). The story and characters are made up; the characters are drawn with [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0).
+The page opens with a short comic that tells the same lessons step by step (click, tap, swipe or use the ← → arrow keys; Esc skips it). The **Go straight to the summary** button, top right, skips it. **Watch the comic**, top right on the summary, opens it again. The comic on its own: [fumetto.html](https://marvinbonazzo.github.io/happiness-in-leadership/fumetto.html). The story and characters are made up; the characters are drawn with [Open Peeps](https://www.openpeeps.com/) by Pablo Stanley (CC0).
 
 ## What's inside
 
@@ -19,9 +19,9 @@ The page opens with a short comic that tells the same lessons step by step (use 
 
 ## How it's made
 
-- A single HTML file, no dependencies
+- Two HTML files (the page and its comic), no dependencies; `preview.jpg` is the picture shown when the link is shared
 - The Figtree font, loaded from Google Fonts
-- No data is stored, except the chosen language in your browser
+- No data is stored, except the chosen language in your browser (and, until you close the tab, that you have already seen the comic)
 
 ## Note
 

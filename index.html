@@ -5,6 +5,17 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happiness in Leadership</title>
+<meta name="description" content="What I learned in Managing Happiness by Arthur C. Brooks (HarvardX): a short comic and an interactive summary, in English and Italian.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4ede1'/%3E%3Cg fill='none' stroke='%23b38a2c' stroke-width='2.2'%3E%3Ccircle cx='12.5' cy='13' r='6.5'/%3E%3Ccircle cx='19.5' cy='13' r='6.5'/%3E%3Ccircle cx='16' cy='19' r='6.5'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happiness in Leadership">
+<meta property="og:description" content="What I learned in Managing Happiness by Arthur C. Brooks (HarvardX): a short comic and an interactive summary, in English and Italian.">
+<meta property="og:url" content="https://marvinbonazzo.github.io/happiness-in-leadership/">
+<meta property="og:image" content="https://marvinbonazzo.github.io/happiness-in-leadership/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -39,7 +50,7 @@ html:not(.en) .en,html.en .it{display:none}
 .bw{color:inherit;text-decoration:underline;text-decoration-color:rgba(122,96,60,.45);text-underline-offset:3px;text-decoration-thickness:1px}
 .bw:hover{text-decoration-color:currentColor}
 /* intro */
-.intro{height:100vh;display:grid;place-items:center;text-align:center;padding:0 16px;position:relative}
+.intro{height:100vh;height:100svh;display:grid;place-items:center;text-align:center;padding:0 16px;position:relative}
 .intro h1{font-weight:300;font-size:clamp(2.6rem,9vw,7.5rem);letter-spacing:-.01em;line-height:1;color:rgba(59,53,45,.82)}
 .intro .h1b{margin-top:10px;font-weight:300;font-size:clamp(1.6rem,4.4vw,3.4rem);line-height:1.05;color:rgba(59,53,45,.7)}
 html.arrived .intro .h1b{animation:rise 1.1s cubic-bezier(.2,.75,.2,1) both 1.1s}
@@ -79,7 +90,7 @@ html.arrived .intro .hint{animation:fade .8s ease both 2.6s}
 .card.outro::before{display:none}
 .outro h2{font-weight:300;font-size:clamp(2rem,4vw,3rem)}
 .outro p{font-size:1.05rem;color:var(--ink-soft);line-height:1.5}
-.outro .src{font-size:.72rem;line-height:1.45;margin-top:40px;opacity:.85;max-width:34ch}
+.outro .src{font-size:.75rem;line-height:1.45;margin-top:40px;opacity:.85;max-width:34ch}
 .counter{position:fixed;right:24px;bottom:22px;font-size:.8rem;letter-spacing:.2em;color:var(--ink-soft);padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .4s;z-index:5}
 .counter.on{opacity:1}
 @media(max-width:700px){.card{padding:10px 10px 18px}.card p{font-size:.96rem}.card .open{font-size:.8rem;padding:7px 12px;right:10px;bottom:10px}}
@@ -174,8 +185,10 @@ input[type=range]{width:100%;height:40px;accent-color:var(--acc)}
 .six small{display:block;margin-top:8px;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
 .thanks{margin-top:28px;border-radius:20px;padding:clamp(20px,3vw,32px);background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.7)}
 .thanks h3{font-weight:300;font-size:2rem;margin-bottom:8px}
-.thanks .src2{font-size:.74rem;line-height:1.45;color:var(--ink-soft);margin-top:44px;max-width:60ch}
+.thanks .src2{font-size:.75rem;line-height:1.45;color:var(--ink-soft);margin-top:44px;max-width:60ch}
 .thanks p{font-size:1.08rem;line-height:1.55;color:var(--ink-mid);margin-bottom:8px}
+.also{margin-top:14px;font-size:.95rem}
+.bw2{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(122,96,60,.45);text-underline-offset:3px}
 .pnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html.arrived .intro *{animation:none!important;-webkit-mask:none!important;mask:none!important}.hint span,.card .open i{animation:none}.panel,.sheet{transition:none}}
 
@@ -208,6 +221,10 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px;
 .pil{container-type:inline-size}
 @container (max-width:400px){.pil div{padding:10px 4px}.pil b{font-size:.92rem}.pil div{font-size:.82rem}}
 .panel.on::before{content:"";position:sticky;top:0;display:block;height:80px;margin-bottom:-80px;z-index:2;pointer-events:none;background:linear-gradient(var(--tint,#f4ede1) 50%,transparent)}
+/* readable on every pastel: darker small labels, darker ground behind white text */
+.panel{--ink-soft:#5f564b}
+.rr b,.ctl label span,.bar3 div[style*="var(--acc)"]{background:color-mix(in srgb,var(--acc) 74%,#2a2118)!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <style id="home-colors">
 /* Colours matched to the portfolio home (marvinbonazzo.github.io): near-black ground, cream text, dark liquid glass.
@@ -234,16 +251,17 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
 .outro .bw,.outro .bw2{color:#f4ede1;text-decoration-color:rgba(244,237,225,.45)}
 .counter.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);box-shadow:none;color:#aaa293}
 .counter.glass::before{display:none}
-.topbar .glass{background:rgba(24,24,26,.72);border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 10px 30px -14px rgba(0,0,0,.8);color:#f4ede1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.topbar .glass{background:rgba(24,24,26,.88);border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 10px 30px -14px rgba(0,0,0,.8);color:#f4ede1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .topbar .glass::before{display:none}
 .topbar .pill:hover{background:rgba(40,40,44,.85)}
-.topbar .lang button{color:#aaa293}
+.topbar .lang button{color:#d6cdbd}
 .topbar .lang button[aria-pressed=true]{background:#f4ede1;color:#111;box-shadow:none}
 </style>
 </head>
 <body>
 <div class="blob a"></div><div class="blob b"></div>
 
+<main id="home">
 <section class="intro">
   <div>
     <h1>Happiness in Leadership</h1>
@@ -256,7 +274,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
 
 <section class="list-wrap" id="list">
   <article class="card glass m1" data-item data-open="1">
-        <a class="shot" href="#module-1" data-open="1" aria-label="Apri il modulo 1">
+        <a class="shot" href="#module-1" data-open="1" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#b38a2c" stroke-width="1.6"><circle cx="134" cy="88" r="46" fill="rgba(255,255,255,.55)"/><circle cx="186" cy="88" r="46" fill="rgba(255,255,255,.4)"/><circle cx="160" cy="130" r="46" fill="rgba(255,255,255,.3)"/></g><circle cx="160" cy="102" r="5" fill="#b38a2c"/></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri il modulo</span><span class="en">Open module</span> <i>→</i></span>
         </a>
@@ -264,7 +282,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </article>
   <div class="link"><b></b></div>
   <article class="card glass m2" data-item data-open="2">
-        <a class="shot" href="#module-2" data-open="2" aria-label="Apri il modulo 2">
+        <a class="shot" href="#module-2" data-open="2" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="rgba(255,255,255,.6)" stroke="#c0705a" stroke-width="1.6"><circle cx="118" cy="100" r="44"/><circle cx="202" cy="100" r="44"/></g><g stroke="#c0705a" stroke-width="2.4" stroke-linecap="round"><line x1="118" y1="100" x2="146" y2="72"/><line x1="202" y1="100" x2="180" y2="134"/></g><g fill="#c0705a"><circle cx="118" cy="100" r="4"/><circle cx="202" cy="100" r="4"/></g></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri il modulo</span><span class="en">Open module</span> <i>→</i></span>
         </a>
@@ -272,7 +290,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </article>
   <div class="link"><b></b></div>
   <article class="card glass m3" data-item data-open="3">
-        <a class="shot" href="#module-3" data-open="3" aria-label="Apri il modulo 3">
+        <a class="shot" href="#module-3" data-open="3" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M30 160 C90 40 130 40 170 100 S250 160 290 150" fill="none" stroke="#7a7064" stroke-width="1.6" stroke-dasharray="4 6"/><path d="M30 168 C120 150 210 90 290 46" fill="none" stroke="#56799f" stroke-width="2.4" stroke-linecap="round"/><circle cx="290" cy="46" r="6" fill="#56799f"/></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri il modulo</span><span class="en">Open module</span> <i>→</i></span>
         </a>
@@ -280,7 +298,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </article>
   <div class="link"><b></b></div>
   <article class="card glass m4" data-item data-open="4">
-        <a class="shot" href="#module-4" data-open="4" aria-label="Apri il modulo 4">
+        <a class="shot" href="#module-4" data-open="4" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#5a8d6c" stroke-width="1.4"><circle cx="160" cy="100" r="84" opacity=".5"/><circle cx="160" cy="100" r="54"/></g><circle cx="160" cy="100" r="24" fill="rgba(255,255,255,.75)" stroke="#5a8d6c" stroke-width="1.6"/><g fill="#5a8d6c"><circle cx="152" cy="96" r="4"/><circle cx="167" cy="102" r="4"/><circle cx="157" cy="110" r="4"/></g><g fill="#7a7064" opacity=".5"><circle cx="110" cy="70" r="3"/><circle cx="214" cy="80" r="3"/><circle cx="120" cy="140" r="3"/><circle cx="206" cy="134" r="3"/><circle cx="84" cy="100" r="2.4"/><circle cx="238" cy="104" r="2.4"/><circle cx="160" cy="24" r="2.4"/><circle cx="160" cy="176" r="2.4"/></g></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri il modulo</span><span class="en">Open module</span> <i>→</i></span>
         </a>
@@ -288,7 +306,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </article>
   <div class="link"><b></b></div>
   <article class="card glass m5" data-item data-open="5">
-        <a class="shot" href="#module-5" data-open="5" aria-label="Apri il modulo 5">
+        <a class="shot" href="#module-5" data-open="5" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M40 170 C80 80 130 64 190 58 S270 54 290 54" fill="none" stroke="#8468ac" stroke-width="2.4" stroke-linecap="round"/><g fill="rgba(255,255,255,.7)" stroke="#8468ac" stroke-width="1.4"><ellipse cx="96" cy="150" rx="26" ry="8"/><ellipse cx="96" cy="140" rx="26" ry="8"/><ellipse cx="96" cy="130" rx="26" ry="8"/><ellipse cx="96" cy="120" rx="26" ry="8"/></g></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri il modulo</span><span class="en">Open module</span> <i>→</i></span>
         </a>
@@ -296,7 +314,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </article>
   <div class="link"><b></b></div>
   <article class="card glass m6" data-item data-open="6">
-        <a class="shot" href="#module-6" data-open="6" aria-label="Apri il modulo 6">
+        <a class="shot" href="#module-6" data-open="6" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M30 160 C80 50 120 44 150 60 S240 140 290 150" fill="none" stroke="#7a7064" stroke-width="1.6" stroke-dasharray="4 6"/><path d="M30 170 C120 150 200 100 290 40" fill="none" stroke="#ac7744" stroke-width="2.4" stroke-linecap="round"/><circle cx="290" cy="40" r="6" fill="#ac7744"/></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri il modulo</span><span class="en">Open module</span> <i>→</i></span>
         </a>
@@ -304,7 +322,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
       </article>
   <div class="link"><b></b></div>
   <article class="card glass m7" data-item data-open="7">
-        <a class="shot" href="#module-7" data-open="7" aria-label="Apri cosa porto nel team">
+        <a class="shot" href="#module-7" data-open="7" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(122,96,60,.45)" stroke-width="1.2"><path d="M160 46 L208 73 L208 127 L160 154 L112 127 L112 73 Z"/><path d="M160 46 L160 154 M112 73 L208 127 M208 73 L112 127"/></g><g stroke="#7a603c" stroke-width="1.4"><circle cx="160" cy="46" r="9" fill="#f6e5b9"/><circle cx="208" cy="73" r="9" fill="#f5d8ca"/><circle cx="208" cy="127" r="9" fill="#d9e3f0"/><circle cx="160" cy="154" r="9" fill="#d8e8da"/><circle cx="112" cy="127" r="9" fill="#e5dcef"/><circle cx="112" cy="73" r="9" fill="#f2dcc4"/></g></svg>
           <span class="open" aria-hidden="true"><span class="it">Apri</span><span class="en">Open</span> <i>→</i></span>
         </a>
@@ -315,14 +333,17 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
         <h2><span class="it">Grazie</span><span class="en">Thank you</span></h2>
         <p><span class="it">Grazie a <a class="bw" href="https://bobw.co/" target="_blank" rel="noopener">Bob W.</a> per avermi dato la possibilità di seguire questo corso. L'ultima lezione di Brooks è condividere quello che si impara: questa pagina è il mio modo di farlo.</span><span class="en">Thank you to <a class="bw" href="https://bobw.co/" target="_blank" rel="noopener">Bob W.</a> for giving me the opportunity to take this course. Brooks's last lesson is to share what you learn: this page is my way of doing it.</span></p>
         <p>Marvin</p>
+        <p class="also"><span class="it">Leggi anche: <a class="bw2" href="https://marvinbonazzo.github.io/lean-six-sigma-black-belt/#it" target="_blank" rel="noopener">Lean Six Sigma Black Belt →</a></span><span class="en">Also read: <a class="bw2" href="https://marvinbonazzo.github.io/lean-six-sigma-black-belt/" target="_blank" rel="noopener">Lean Six Sigma Black Belt →</a></span></p>
       </div>
 </section>
 
-<div class="topbar"><button type="button" class="pill glass xbtn" id="xclose" data-close hidden>Close ✕</button><div class="lang glass" role="group" aria-label="Lingua / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div></div>
+</main>
 
-<div class="counter glass" id="counter">01 / 07</div>
+<header class="topbar"><button type="button" class="pill glass xbtn" id="xclose" data-close hidden>Close ✕</button><div class="lang glass" role="group" aria-label="Lingua / Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div></header>
 
-<div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Modulo">
+<div class="counter glass" id="counter" aria-hidden="true">01 / 07</div>
+
+<div class="panel" id="panel" role="dialog" aria-label="Modulo">
   <div class="sheet" id="sheet" tabindex="-1"></div>
 </div>
 
@@ -449,7 +470,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
     <div class="m4" style="border-top:3px solid var(--acc)"><b>Valorizzare ognuno</b>L'energia dei nuovi, l'esperienza dei veterani.<small>Modulo 6</small></div>
     <div class="m5" style="border-top:3px solid var(--acc)"><b>Essere generoso</b>Di tempo, attenzione e merito, prima che di cose.<small>Modulo 5</small></div>
   </div>
-  <div class="thanks"><h3>Grazie</h3><p>Grazie a <a class="bw" href="https://bobw.co/" target="_blank" rel="noopener">Bob W.</a> per avermi dato la possibilità di seguire questo corso. L'ultima lezione di Brooks è condividere quello che si impara: questa pagina è il mio modo di farlo.</p><p>Marvin</p></div>
+  <div class="thanks"><h3>Grazie</h3><p>Grazie a <a class="bw" href="https://bobw.co/" target="_blank" rel="noopener">Bob W.</a> per avermi dato la possibilità di seguire questo corso. L'ultima lezione di Brooks è condividere quello che si impara: questa pagina è il mio modo di farlo.</p><p>Marvin</p><p class="also">Leggi anche: <a class="bw2" href="https://marvinbonazzo.github.io/lean-six-sigma-black-belt/#it" target="_blank" rel="noopener">Lean Six Sigma Black Belt →</a></p></div>
 </template>
 
 <template id="t1en">
@@ -574,7 +595,7 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
     <div class="m4" style="border-top:3px solid var(--acc)"><b>Value everyone</b>The energy of newcomers, the experience of veterans.<small>Module 6</small></div>
     <div class="m5" style="border-top:3px solid var(--acc)"><b>Be generous</b>With time, attention and credit, before things.<small>Module 5</small></div>
   </div>
-  <div class="thanks"><h3>Thank you</h3><p>Thank you to <a class="bw" href="https://bobw.co/" target="_blank" rel="noopener">Bob W.</a> for giving me the opportunity to take this course. Brooks's last lesson is to share what you learn: this page is my way of doing it.</p><p>Marvin</p></div>
+  <div class="thanks"><h3>Thank you</h3><p>Thank you to <a class="bw" href="https://bobw.co/" target="_blank" rel="noopener">Bob W.</a> for giving me the opportunity to take this course. Brooks's last lesson is to share what you learn: this page is my way of doing it.</p><p>Marvin</p><p class="also">Also read: <a class="bw2" href="https://marvinbonazzo.github.io/lean-six-sigma-black-belt/" target="_blank" rel="noopener">Lean Six Sigma Black Belt →</a></p></div>
 </template>
 
 <script>
@@ -585,6 +606,14 @@ body::before{background:radial-gradient(55vw 55vw at 12% 8%,rgba(255,255,255,.05
   root.classList.add('arrived');
   window.__arrivedT = setTimeout(() => root.classList.remove('arrived'), 4200);
 })();
+
+// what lies under an open module, or under the comic, can't be reached with Tab or by a screen reader
+window.HLinert = () => {
+  const comic = !!window.HLcomic, mod = Panel.open;
+  document.getElementById('home').inert = comic || mod;
+  document.querySelector('.topbar').inert = comic;
+  document.getElementById('panel').inert = comic || !mod;
+};
 
 // opened modules
 const Panel = (() => {
@@ -605,6 +634,7 @@ const Panel = (() => {
       g.insertBefore(tag, g.querySelector('.ctl'));
       g.addEventListener('input', () => g.classList.add('used'), { once: true });
     });
+    sheet.querySelectorAll('.out').forEach(o => o.setAttribute('role', 'status'));
     const fill = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
     sheet.querySelectorAll('input[type=range]').forEach(r => { fill(r); r.addEventListener('input', () => fill(r)); });
     const h = $('h'), w = $('w');
@@ -626,14 +656,14 @@ const Panel = (() => {
     sheet.innerHTML = document.getElementById('t' + n + (lg === 'en' ? 'en' : '')).innerHTML + `<div class="pnav">${prev}${next}</div>`;
     wire();
     xbtn.textContent = T[lg].close; xbtn.hidden = false;
-    if (!open) { back = document.activeElement; document.body.style.overflow = 'hidden'; open = true; }
+    if (!open) { back = document.activeElement; document.body.style.overflow = 'hidden'; open = true; window.HLinert(); }
     panel.scrollTop = keepScroll ? y : 0;
     panel.setAttribute('aria-label', names[n]);
     if (!keepScroll) sheet.focus({ preventScroll: true });
   }
   function hide() {
     if (!open) return;
-    panel.classList.remove('on'); document.body.style.overflow = ''; open = false; xbtn.hidden = true;
+    panel.classList.remove('on'); document.body.style.overflow = ''; open = false; xbtn.hidden = true; window.HLinert();
     if (kb && back && back !== document.body) back.focus({ preventScroll: true }); else document.activeElement && document.activeElement.blur();
   }
   // the address follows the open module (#modulo-3), so the phone's back button closes it
@@ -717,26 +747,38 @@ const Panel = (() => {
 // "Watch the comic" in the top bar opens it again. A direct link to a module (#modulo-3) skips it.
 (() => {
   const html = document.documentElement;
+  // once seen (or skipped), it doesn't open again until the tab is closed: a reload or a "back" goes to the summary
+  const KEY = 'comic-seen:' + location.pathname;
+  const seen = () => { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'pill glass comic-btn';
   btn.innerHTML = '<span class="it"><span class="l">↺ Rivedi il fumetto</span><span class="s">↺ Fumetto</span></span><span class="en"><span class="l">↺ Watch the comic</span><span class="s">↺ Comic</span></span>';
   const bar = document.querySelector('.topbar'); if (bar) bar.insertBefore(btn, bar.firstChild);
-  let layer = null, frame = null, before = '';
+  let layer = null, frame = null, before = '', pushed = false, after = null;
   function open() {
     if (layer) return;
     const lg = html.classList.contains('en') ? 'en' : 'it';
     layer = document.createElement('div'); frame = document.createElement('iframe');
     layer.className = 'comic-layer'; frame.src = 'fumetto.html#' + lg; frame.title = lg === 'it' ? 'Fumetto' : 'Comic';
-    layer.appendChild(frame); document.body.appendChild(layer);
+    layer.appendChild(frame); document.body.appendChild(layer); window.HLcomic = true; window.HLinert();
     before = document.body.style.overflow; document.body.style.overflow = 'hidden';
     frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (e) {} });
   }
+  // opened from the button it has its own step in the history, so the phone's back button closes it
   function close(l) {
     if (!layer) return;
+    if (pushed) { after = l; history.back(); return; }
+    finish(l);
+  }
+  function finish(l) {
+    const again = !!after || pushed; pushed = false; after = null;
     if (window.HLsetLang) window.HLsetLang(l);
-    try { history.replaceState(null, '', location.pathname + location.search + (l === 'it' ? '#it' : '')); } catch (err) {}
-    const old = layer; layer = null; frame = null;
+    if (Panel.open) Panel.syncHash(l);
+    else { try { history.replaceState(null, '', location.pathname + location.search + (l === 'it' ? '#it' : '')); } catch (err) {} }
+    try { sessionStorage.setItem(KEY, '1'); } catch (err) {}
+    const old = layer; layer = null; frame = null; window.HLcomic = false; window.HLinert();
     old.classList.add('out'); document.body.style.overflow = before;
+    if (Panel.open || again) { setTimeout(() => old.remove(), 500); window.focus(); btn.focus({ preventScroll: true }); return; }
     // play the summary's title animation again now that it can be seen (it ran under the comic on load)
     if (scrollY < innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       html.classList.remove('arrived'); void html.offsetWidth; html.classList.add('arrived');
@@ -744,12 +786,17 @@ const Panel = (() => {
     }
     setTimeout(() => old.remove(), 500); window.focus();
   }
-  btn.addEventListener('click', e => { e.preventDefault(); if (document.querySelector('.panel.on') && window.history) { const c = document.getElementById('xclose'); if (c) c.click(); } open(); });
+  btn.addEventListener('click', () => { if (layer) return; try { history.pushState({ comic: 1 }, ''); pushed = true; } catch (e) {} open(); });
+  addEventListener('popstate', () => {
+    if (!layer || !(pushed || after)) return;
+    let l = after; if (!l) { try { l = frame.contentDocument.documentElement.lang; } catch (e) {} }
+    finish(l === 'it' ? 'it' : 'en');
+  });
   addEventListener('message', e => {
     if (!frame || e.source !== frame.contentWindow || !e.data || e.data.type !== 'comic-skip') return;
     close(e.data.lang === 'en' ? 'en' : 'it');
   });
-  if (!/^#(module|modulo)-\d+$/.test(location.hash)) open();
+  if (!/^#(module|modulo)-\d+$/.test(location.hash) && !seen()) open();
 })();
 </script>
 <!-- /comic-layer -->
